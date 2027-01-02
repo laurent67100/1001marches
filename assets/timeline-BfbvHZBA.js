@@ -1,0 +1,1 @@
+function e(e){return Number(e.start.slice(0,4))}function t(t){let n=[];return t.forEach((t,r)=>{let{country:i}=t,a=e(t),o=n.at(-1);(o?.country!==i||o.year!==a)&&n.push({country:i,year:a,first:r})}),n}export{e as n,t};

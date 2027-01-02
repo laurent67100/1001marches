@@ -1,0 +1,1 @@
+import{c as e,s as t,wt as n}from"./index-5gvZHIsh.js";function r(){return new t(n(e).parseUrl(`/404`),{skipLocationChange:!0})}export{r as t};

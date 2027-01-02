@@ -1,0 +1,1380 @@
+<!DOCTYPE html><!-- The look of a new visitor. --><html lang="fr" data-feel="album" data-mode="light"><head>
+    <meta charset="utf-8">
+    <title>Le trek des Trois Cols | 1001 Marches</title>
+    <base href="/1001marches/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      // The remembered look, before anything shows: the site's own scripts come too late for that.
+      // src/app/look/look.service.ts reads it from here, and remembers the next one.
+      try {
+        const look = /^(clean|journal|glass|lumen|album) (light|dark)$/.exec(
+          localStorage.getItem('look'),
+        );
+        if (look) Object.assign(document.documentElement.dataset, { feel: look[1], mode: look[2] });
+      } catch {
+        // The browser blocks storage: nothing is remembered.
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/1001marches/favicon.svg">
+    <script type="module" crossorigin="" src="/1001marches/assets/index-5gvZHIsh.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/1001marches/assets/index-CodNsSuc.css">
+  <style ng-app-id="ng">
+.hero[_ngcontent-ng-c2081105155] {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(100svh - var(--header), 860px);
+}
+@media (width < 800px) {
+  .hero[_ngcontent-ng-c2081105155] {
+    min-height: calc(100svh - var(--header) - var(--tabs));
+  }
+}
+
+.panel[_ngcontent-ng-c2081105155] {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  margin: 30svh var(--side) 40px;
+  padding: clamp(20px, 3vw, 34px);
+  border-radius: calc(var(--radius) + 6px);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  backdrop-filter: blur(18px);
+}
+@media (width < 800px) {
+  .panel[_ngcontent-ng-c2081105155] {
+    margin: 34svh 12px 14px;
+  }
+}
+[data-feel=journal][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=journal]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+  border-radius: 2px;
+  background: var(--background);
+  box-shadow: 0 8px 30px var(--shadow);
+  backdrop-filter: none;
+  rotate: -1deg;
+}
+[data-feel=journal][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155]::before, [data-feel=journal]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155]::before {
+  position: absolute;
+  z-index: 1;
+  top: -26px;
+  left: 50%;
+  width: 130px;
+  height: 32px;
+  margin-left: -65px;
+  background: var(--tape);
+  rotate: -2deg;
+  content: "";
+}
+[data-feel=glass][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=glass][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+[data-feel=glass][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+  background: var(--panel);
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-feel=glass][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+    backdrop-filter: none;
+  }
+}
+[data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+[data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+  background: var(--panel);
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+    backdrop-filter: none;
+  }
+}
+[data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+  rotate: -1deg;
+}
+[data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155]::before, [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155]::before {
+  position: absolute;
+  z-index: 1;
+  top: -17px;
+  left: 50%;
+  width: 130px;
+  height: 32px;
+  margin-left: -65px;
+  background: var(--tape);
+  rotate: -2deg;
+  content: "";
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155]::before, [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155]::before {
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+}
+[data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155]::before, [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155]::before {
+  box-shadow: var(--tape-edge);
+}
+@media (width < 800px) {
+  [data-feel=album][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+    rotate: -0.7deg;
+  }
+}
+[data-feel=lumen][_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .panel[_ngcontent-ng-c2081105155] {
+  isolation: isolate;
+  border: 0;
+  border-radius: var(--frame-radius);
+  background: radial-gradient(75% 62% at 18% 112%, color-mix(in srgb, var(--light-1) var(--light-at-rest), transparent), transparent), radial-gradient(75% 55% at 92% 114%, color-mix(in srgb, var(--light-3) var(--light-at-rest), transparent), transparent), var(--card);
+  box-shadow: inset 0 0 0 var(--frame-width) var(--frame);
+  padding: clamp(26px, 3.4vw, 42px);
+  backdrop-filter: none;
+}
+
+h1[_ngcontent-ng-c2081105155] {
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+}
+[data-feel=journal][_nghost-ng-c2081105155]   h1[_ngcontent-ng-c2081105155], [data-feel=journal]   [_nghost-ng-c2081105155]   h1[_ngcontent-ng-c2081105155] {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+[data-feel=album][_nghost-ng-c2081105155]   h1[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   h1[_ngcontent-ng-c2081105155] {
+  font-size: clamp(2.5rem, 5.2vw, 4.15rem);
+}
+
+.kind[_ngcontent-ng-c2081105155] {
+  color: var(--accent);
+  font: var(--note);
+}
+
+.facts[_ngcontent-ng-c2081105155] {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 8px 20px;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.facts[_ngcontent-ng-c2081105155]   div[_ngcontent-ng-c2081105155] {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.facts[_ngcontent-ng-c2081105155]   dt[_ngcontent-ng-c2081105155] {
+  font-size: 0.9375rem;
+}
+.facts[_ngcontent-ng-c2081105155]   dd[_ngcontent-ng-c2081105155] {
+  font: var(--heading) clamp(1.3rem, 2.6vw, 2rem)/1.1 var(--font-head);
+}
+[data-feel=journal][_nghost-ng-c2081105155]   .facts[_ngcontent-ng-c2081105155]   dd[_ngcontent-ng-c2081105155], [data-feel=journal]   [_nghost-ng-c2081105155]   .facts[_ngcontent-ng-c2081105155]   dd[_ngcontent-ng-c2081105155] {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+}
+[data-feel=album][_nghost-ng-c2081105155]   .facts[_ngcontent-ng-c2081105155]   dd[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .facts[_ngcontent-ng-c2081105155]   dd[_ngcontent-ng-c2081105155] {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+}
+@media (width < 800px) {
+  .facts[_ngcontent-ng-c2081105155] {
+    gap: 8px 12px;
+  }
+}
+
+
+[data-feel=glass][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=glass][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+}
+[data-feel=album][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=album][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+}
+[data-feel=lumen][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=lumen][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+  isolation: isolate;
+  border: 0;
+  border-radius: var(--frame-radius);
+  background: radial-gradient(75% 62% at 18% 112%, color-mix(in srgb, var(--light-1) var(--light-at-rest), transparent), transparent), radial-gradient(75% 55% at 92% 114%, color-mix(in srgb, var(--light-3) var(--light-at-rest), transparent), transparent), var(--card);
+  box-shadow: inset 0 0 0 var(--frame-width) var(--frame);
+}
+[data-feel=glass][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=glass][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+  margin: 28px var(--side) 0;
+}
+@media (width < 800px) {
+  [data-feel=glass][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=glass][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+    margin: 14px 12px 0;
+  }
+}
+[data-feel=lumen][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=lumen][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+  margin: 28px var(--side) 0;
+}
+@media (width < 800px) {
+  [data-feel=lumen][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=lumen][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+    margin: 14px 12px 0;
+  }
+}
+[data-feel=album][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=album][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+  margin: 28px var(--side) 0;
+}
+@media (width < 800px) {
+  [data-feel=album][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=album][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+    margin: 14px 12px 0;
+  }
+}
+
+.know[_ngcontent-ng-c2081105155] {
+  padding: clamp(44px, 7vw, 90px) var(--side);
+}
+[data-feel=glass][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155] {
+  padding: clamp(24px, 4vw, 56px);
+}
+[data-feel=album][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155] {
+  padding: clamp(24px, 4vw, 56px);
+}
+[data-feel=lumen][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155] {
+  padding: clamp(30px, 5vw, 66px);
+}
+@media (width < 800px) {
+  [data-feel=lumen][_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .know[_ngcontent-ng-c2081105155] {
+    padding: 26px 20px;
+  }
+}
+.know[_ngcontent-ng-c2081105155]   h2[_ngcontent-ng-c2081105155] {
+  margin-bottom: 20px;
+}
+
+.details[_ngcontent-ng-c2081105155] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 14px clamp(24px, 4vw, 64px);
+}
+.details[_ngcontent-ng-c2081105155]   div[_ngcontent-ng-c2081105155] {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.details[_ngcontent-ng-c2081105155]   dt[_ngcontent-ng-c2081105155] {
+  font-weight: 700;
+}
+
+.story[_ngcontent-ng-c2081105155] {
+  padding: clamp(44px, 7vw, 90px) max(var(--side), 50% - 34ch);
+  background: var(--wash);
+}
+[data-feel=journal][_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155], [data-feel=journal]   [_nghost-ng-c2081105155]   .story[_ngcontent-ng-c2081105155] {
+  background: none;
+}
+
+.more[_ngcontent-ng-c2081105155] {
+  padding: clamp(44px, 7vw, 90px) var(--side);
+}
+.more[_ngcontent-ng-c2081105155]   ul[_ngcontent-ng-c2081105155] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+@media (width < 800px) {
+  .more[_ngcontent-ng-c2081105155]   ul[_ngcontent-ng-c2081105155] {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+[data-feel=journal][_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155], [data-feel=journal]   [_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155] {
+  rotate: -0.8deg;
+}
+[data-feel=glass][_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155], [data-feel=glass]   [_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155] {
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+  padding: 10px;
+}
+[data-feel=album][_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155] {
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+  padding: 10px;
+}
+[data-feel=album][_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155], [data-feel=album]   [_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155] {
+  rotate: -0.7deg;
+}
+[data-feel=lumen][_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155] {
+  isolation: isolate;
+  border: 0;
+  border-radius: var(--frame-radius);
+  background: radial-gradient(75% 62% at 18% 112%, color-mix(in srgb, var(--light-1) var(--light-at-rest), transparent), transparent), radial-gradient(75% 55% at 92% 114%, color-mix(in srgb, var(--light-3) var(--light-at-rest), transparent), transparent), var(--card);
+  box-shadow: inset 0 0 0 var(--frame-width) var(--frame);
+  padding: var(--frame-width);
+}
+[data-feel=journal][_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155]:nth-child(even), [data-feel=journal]   [_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155]:nth-child(even) {
+  rotate: 0.9deg;
+}
+[data-feel=album][_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155]:nth-child(even), [data-feel=album]   [_nghost-ng-c2081105155]   .more[_ngcontent-ng-c2081105155]   li[_ngcontent-ng-c2081105155]:nth-child(even) {
+  rotate: 0.7deg;
+}
+
+.photo[_ngcontent-ng-c2081105155] {
+  position: relative;
+  overflow: hidden;
+  height: clamp(210px, 24vw, 340px);
+  border-radius: var(--radius);
+}
+[data-feel=journal][_nghost-ng-c2081105155]   .photo[_ngcontent-ng-c2081105155], [data-feel=journal]   [_nghost-ng-c2081105155]   .photo[_ngcontent-ng-c2081105155] {
+  border: 10px solid var(--print);
+  border-radius: 2px;
+  box-shadow: 0 3px 14px var(--print-shadow);
+}
+[data-feel=lumen][_nghost-ng-c2081105155]   .photo[_ngcontent-ng-c2081105155], [data-feel=lumen]   [_nghost-ng-c2081105155]   .photo[_ngcontent-ng-c2081105155] {
+  border-radius: calc(var(--frame-radius) - var(--frame-width));
+}</style><style ng-app-id="ng">
+div[_ngcontent-ng-c1496393465] {
+  display: none;
+  pointer-events: none;
+}
+
+[data-feel=glass][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465], [data-feel=glass]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465] {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  
+  height: 100lvh;
+}
+[data-feel=glass][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465], [data-feel=glass]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465] {
+  position: absolute;
+  inset: -2%;
+  display: block;
+  background: center/cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=glass][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465]    + div[_ngcontent-ng-c1496393465], [data-feel=glass]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465]    + div[_ngcontent-ng-c1496393465] {
+    animation: _ngcontent-ng-c1496393465_appear 0.9s;
+  }
+}
+[data-feel=glass][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]::after, [data-feel=glass]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]::after {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  content: "";
+}
+[data-feel=album][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465], [data-feel=album]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465] {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  
+  height: 100lvh;
+}
+[data-feel=album][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465], [data-feel=album]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465] {
+  position: absolute;
+  inset: -2%;
+  display: block;
+  background: center/cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=album][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465]    + div[_ngcontent-ng-c1496393465], [data-feel=album]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465]    + div[_ngcontent-ng-c1496393465] {
+    animation: _ngcontent-ng-c1496393465_appear 0.9s;
+  }
+}
+[data-feel=album][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]::after, [data-feel=album]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]::after {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  content: "";
+}
+
+@keyframes _ngcontent-ng-c1496393465_appear {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-feel=lumen][_nghost-ng-c1496393465]   .lines[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .lines[_ngcontent-ng-c1496393465] {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  background: var(--lines) 50% 0/1200px;
+}
+
+
+.beside-path[_ngcontent-ng-c1496393465] {
+  --from: calc(41.7% + 110px);
+  opacity: 0.6;
+  mask: linear-gradient(90deg, transparent var(--from), #000 calc(var(--from) + 34%));
+}
+@media (width < 800px) {
+  .beside-path[_ngcontent-ng-c1496393465] {
+    --from: 76px;
+  }
+}
+
+.light[_ngcontent-ng-c1496393465], .stars[_ngcontent-ng-c1496393465] {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+}
+
+[data-feel=lumen][_nghost-ng-c1496393465]   .light[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .light[_ngcontent-ng-c1496393465] {
+  display: block;
+  background: var(--stars), radial-gradient(380px at var(--x, 70%) var(--y, 30%), color-mix(in srgb, var(--light-2) 70%, transparent), transparent), radial-gradient(520px at calc(var(--x, 70%) + 160px) calc(var(--y, 30%) + 60px), color-mix(in srgb, var(--light-1) 50%, transparent), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feel=lumen][_nghost-ng-c1496393465]   .light[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .light[_ngcontent-ng-c1496393465] {
+    --x: 70% !important;
+    --y: 30% !important;
+  }
+}
+
+
+[data-feel=lumen][_nghost-ng-c1496393465]   .stars[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .stars[_ngcontent-ng-c1496393465] {
+  display: block;
+  background: var(--bright-stars);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c1496393465]   .stars[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .stars[_ngcontent-ng-c1496393465] {
+    animation: _ngcontent-ng-c1496393465_twinkle 4.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes _ngcontent-ng-c1496393465_twinkle {
+  from {
+    opacity: 0.35;
+  }
+}</style><style ng-app-id="ng">
+header[_ngcontent-ng-c3183770082] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  padding: 0 var(--side);
+  background: var(--card);
+}
+@media (width < 800px) {
+  header[_ngcontent-ng-c3183770082] {
+    justify-content: center;
+  }
+}
+[data-feel=glass][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082], [data-feel=glass]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082] {
+  background: none;
+  
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=glass][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before, [data-feel=glass]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+[data-feel=glass][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before, [data-feel=glass]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--card);
+  content: "";
+}
+[data-feel=album][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082], [data-feel=album]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082] {
+  background: none;
+  
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=album][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before, [data-feel=album]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+[data-feel=album][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before, [data-feel=album]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--card);
+  content: "";
+}
+@media (width >= 800px) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082] {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+nav[_ngcontent-ng-c3183770082] {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--wash);
+}
+nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  font-weight: var(--label-strong);
+  text-decoration: none;
+}
+nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover {
+  background: var(--pale);
+}
+nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082] {
+  color: var(--on-teal);
+  background: var(--teal);
+}
+[data-feel=journal][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082], [data-feel=journal]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082] {
+  border: 2px solid var(--ink);
+  border-radius: 255px 18px 225px 18px/18px 225px 18px 255px;
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082] {
+  position: relative;
+  isolation: isolate;
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg in oklab, transparent 0%, color-mix(in srgb, var(--light-1) 35%, transparent) 8%, var(--light-1) 19%, var(--light-2) 33%, var(--light-3) 46%, color-mix(in srgb, var(--light-3) 35%, transparent) 57%, transparent 66%) 125% 0/180% 100% repeat-x;
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before {
+    transition: opacity 0.5s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before {
+    background-position-x: 0;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible::before {
+    opacity: 50%;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible::before {
+    animation: _ngcontent-ng-c3183770082_pass 1.3s linear infinite;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible:not(:hover)::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible:not(:hover)::before {
+    animation-iteration-count: 1.56;
+    animation-fill-mode: forwards;
+  }
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082] {
+  --light-1: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) calc(h + 36.75));
+  --light-2: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) h);
+  --light-3: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.8) calc(h - 105));
+}
+nav[_ngcontent-ng-c3183770082]   svg[_ngcontent-ng-c3183770082] {
+  width: 20px;
+  height: 20px;
+}
+@media (width >= 800px) {
+  [data-feel=journal][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=journal]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+    background: none;
+  }
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+  background: var(--frame);
+}
+@media (width < 800px) {
+  nav[_ngcontent-ng-c3183770082] {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    gap: 6px;
+    height: var(--tabs);
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--card);
+  }
+  nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082] {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 6px;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+}
+@media (width < 800px) and (not (prefers-reduced-transparency: reduce)) {
+  [data-feel=glass][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=glass]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+@media (width < 800px) and (not (prefers-reduced-transparency: reduce)) {
+  [data-feel=album][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=album]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+@media (width < 800px) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+    background: var(--card);
+  }
+}
+
+app-look-picker[_ngcontent-ng-c3183770082] {
+  margin: 0 -12px 0 8px;
+}
+@media (width < 800px) {
+  app-look-picker[_ngcontent-ng-c3183770082] {
+    position: absolute;
+    right: 8px;
+    margin: 0;
+  }
+}
+
+.logo[_ngcontent-ng-c3183770082]   svg[_ngcontent-ng-c3183770082] {
+  display: block;
+  width: auto;
+  height: 52px;
+}
+@media (width < 800px) {
+  .logo[_ngcontent-ng-c3183770082]   svg[_ngcontent-ng-c3183770082] {
+    height: 44px;
+  }
+}
+
+button[_ngcontent-ng-c3183770082] {
+  position: fixed;
+  z-index: 20;
+  right: var(--side);
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px 0 14px;
+  border: 0;
+  border-radius: 99px;
+  color: var(--on-teal);
+  background: var(--teal);
+  box-shadow: 0 4px 18px var(--shadow);
+  font: var(--label-strong) 1rem/1.4 var(--font-body);
+  cursor: pointer;
+}
+button[_ngcontent-ng-c3183770082]:hover {
+  text-decoration: underline;
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082] {
+  --light-1: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) calc(h + 36.75));
+  --light-2: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) h);
+  --light-3: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.8) calc(h - 105));
+  position: relative;
+  isolation: isolate;
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg in oklab, transparent 0%, color-mix(in srgb, var(--light-1) 35%, transparent) 8%, var(--light-1) 19%, var(--light-2) 33%, var(--light-3) 46%, color-mix(in srgb, var(--light-3) 35%, transparent) 57%, transparent 66%) 125% 0/180% 100% repeat-x;
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before {
+    transition: opacity 0.5s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before {
+    background-position-x: 0;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible::before {
+    opacity: 50%;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible::before {
+    animation: _ngcontent-ng-c3183770082_pass 1.3s linear infinite;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible:not(:hover)::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible:not(:hover)::before {
+    animation-iteration-count: 1.56;
+    animation-fill-mode: forwards;
+  }
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082] {
+  position: fixed;
+}
+button[_ngcontent-ng-c3183770082]   svg[_ngcontent-ng-c3183770082] {
+  width: 22px;
+  height: 22px;
+}
+@media (width < 800px) {
+  button[_ngcontent-ng-c3183770082] {
+    right: 12px;
+    bottom: calc(12px + var(--tabs));
+    justify-content: center;
+    width: 48px;
+    padding: 0;
+  }
+  button[_ngcontent-ng-c3183770082]   span[_ngcontent-ng-c3183770082] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@keyframes _ngcontent-ng-c3183770082_pass {
+  to {
+    background-position-x: -100%;
+  }
+}</style><style ng-app-id="ng">
+button[_ngcontent-ng-c1650963904] {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  color: var(--ink);
+  background: none;
+  font: var(--label-strong) 1.0625rem/1.5 var(--font-body);
+  cursor: pointer;
+}
+button[_ngcontent-ng-c1650963904]:hover {
+  background: var(--pale);
+}
+button[_ngcontent-ng-c1650963904]   svg[_ngcontent-ng-c1650963904] {
+  width: 22px;
+  height: 22px;
+}
+@media (width < 800px) {
+  button[_ngcontent-ng-c1650963904] {
+    padding: 0;
+  }
+  button[_ngcontent-ng-c1650963904]   span[_ngcontent-ng-c1650963904] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+circle[_ngcontent-ng-c1650963904] {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+}
+
+path[_ngcontent-ng-c1650963904] {
+  fill: currentcolor;
+}
+
+[popover][_ngcontent-ng-c1650963904] {
+  position: fixed;
+  inset: calc(var(--header) + 6px) max(16px, var(--side) - 12px) auto auto;
+  width: 392px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100svh - var(--header) - 24px);
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  color: var(--ink);
+  background: var(--background);
+  box-shadow: 0 14px 44px var(--shadow);
+  font: 400 1rem/1.4 var(--font-body);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 38%, transparent) transparent;
+}
+[data-feel=glass][_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904], [data-feel=glass]   [_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904] {
+  background: var(--solid);
+}
+[data-feel=album][_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904], [data-feel=album]   [_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904] {
+  background: var(--solid);
+}
+[data-feel=lumen][_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904], [data-feel=lumen]   [_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904] {
+  isolation: isolate;
+  border: 0;
+  border-radius: var(--frame-radius);
+  background: radial-gradient(75% 62% at 18% 112%, color-mix(in srgb, var(--light-1) var(--light-at-rest), transparent), transparent), radial-gradient(75% 55% at 92% 114%, color-mix(in srgb, var(--light-3) var(--light-at-rest), transparent), transparent), var(--card);
+  box-shadow: inset 0 0 0 var(--frame-width) var(--frame);
+  padding: 26px;
+}
+@media (width < 800px) {
+  [data-feel=lumen][_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904], [data-feel=lumen]   [_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904] {
+    padding: 20px;
+  }
+}
+@media (width < 800px) {
+  [popover][_ngcontent-ng-c1650963904] {
+    inset: calc(var(--header) + 2px) 10px auto;
+    width: auto;
+  }
+}
+
+fieldset[_ngcontent-ng-c1650963904] {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+fieldset[_ngcontent-ng-c1650963904]    + fieldset[_ngcontent-ng-c1650963904] {
+  margin-top: 16px;
+}
+
+legend[_ngcontent-ng-c1650963904] {
+  padding: 0 0 6px;
+  font-weight: 700;
+}
+
+label[_ngcontent-ng-c1650963904] {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+label[_ngcontent-ng-c1650963904]:has(:checked) {
+  font-weight: 700;
+}
+
+
+input[_ngcontent-ng-c1650963904] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sample[_ngcontent-ng-c1650963904] {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  height: 52px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--background);
+  box-shadow: inset 0 -6px var(--teal), inset 0 0 0 1px var(--line);
+  font: var(--heading) 1.35rem/1 var(--font-head);
+}
+.modes[_ngcontent-ng-c1650963904]   .sample[_ngcontent-ng-c1650963904] {
+  height: 44px;
+  border-radius: 10px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 600 1rem/1 var(--font-body);
+}
+[_ngcontent-ng-c1650963904]:checked    + .sample[_ngcontent-ng-c1650963904] {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+[_ngcontent-ng-c1650963904]:focus-visible    + .sample[_ngcontent-ng-c1650963904] {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+.sample[data-feel=glass][_ngcontent-ng-c1650963904], .sample[data-feel=album][_ngcontent-ng-c1650963904] {
+  background: var(--sample);
+}</style><meta name="description" content="Un mois à pied de Jiri à Phaplu, par trois cols à plus de 5&nbsp;300&nbsp;mètres, avec l’Everest en chemin." data-analog-route-meta=""><meta property="og:type" content="website" data-analog-route-meta=""><meta property="og:site_name" content="1001 Marches" data-analog-route-meta=""><meta property="og:locale" content="fr_FR" data-analog-route-meta=""><meta property="og:title" content="Le trek des Trois Cols" data-analog-route-meta=""><meta property="og:description" content="Un mois à pied de Jiri à Phaplu, par trois cols à plus de 5&nbsp;300&nbsp;mètres, avec l’Everest en chemin." data-analog-route-meta=""><meta property="og:url" content="https://laurent67100.github.io/1001marches/lieux/trois-cols" data-analog-route-meta=""><meta property="og:image" content="https://laurent67100.github.io/1001marches/partage/trois-cols.jpg" data-analog-route-meta=""><meta property="og:image:width" content="1200" data-analog-route-meta=""><meta property="og:image:height" content="630" data-analog-route-meta=""><meta property="og:image:alt" content="Le lac turquoise et le village de Gokyo au coucher du soleil, au pied des sommets enneigés" data-analog-route-meta=""><link rel="canonical" href="https://laurent67100.github.io/1001marches/lieux/trois-cols"><link _ngcontent-ng-c2081105155="" as="image" href="photos/trois-cols/gokyo-sunset-1280.webp" rel="preload" fetchpriority="high" imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw" imagesrcset="photos/trois-cols/gokyo-sunset-640.webp 640w, photos/trois-cols/gokyo-sunset-1280.webp 1280w, photos/trois-cols/gokyo-sunset-2048.webp 2048w"><style ng-app-id="ng">
+section[_ngcontent-ng-c3900616484] {
+  padding-bottom: 40px;
+  background: var(--wash);
+}
+[data-feel=journal][_nghost-ng-c3900616484]   section[_ngcontent-ng-c3900616484], [data-feel=journal]   [_nghost-ng-c3900616484]   section[_ngcontent-ng-c3900616484] {
+  background: none;
+}
+[data-feel=glass][_nghost-ng-c3900616484]   section[_ngcontent-ng-c3900616484], [data-feel=glass]   [_nghost-ng-c3900616484]   section[_ngcontent-ng-c3900616484] {
+  background: none;
+}
+[data-feel=album][_nghost-ng-c3900616484]   section[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   section[_ngcontent-ng-c3900616484] {
+  background: none;
+}
+section[_ngcontent-ng-c3900616484] {
+  
+}
+[data-feel=lumen][_nghost-ng-c3900616484]   section[_ngcontent-ng-c3900616484], [data-feel=lumen]   [_nghost-ng-c3900616484]   section[_ngcontent-ng-c3900616484] {
+  background: linear-gradient(transparent, var(--trail) 110px calc(100% - 110px), transparent);
+}
+
+h2[_ngcontent-ng-c3900616484] {
+  margin-top: 56px;
+  padding: 0 var(--side);
+  text-align: center;
+}
+
+.steps[_ngcontent-ng-c3900616484] {
+  position: relative;
+  isolation: isolate;
+  --behind: var(--wash);
+}
+[data-feel=lumen][_nghost-ng-c3900616484]   .steps[_ngcontent-ng-c3900616484], [data-feel=lumen]   [_nghost-ng-c3900616484]   .steps[_ngcontent-ng-c3900616484] {
+  --behind: var(--background);
+}
+.steps[_ngcontent-ng-c3900616484] {
+  max-width: 1080px;
+  margin: auto;
+  padding: 30px var(--side);
+}
+
+.dot[_ngcontent-ng-c3900616484] {
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--teal);
+  border-radius: 50%;
+  background: var(--solid, var(--behind));
+}
+.dot.reached[_ngcontent-ng-c3900616484] {
+  border-color: var(--ink);
+  background: var(--teal);
+}
+
+h3[_ngcontent-ng-c3900616484] {
+  font-size: 1.7rem;
+}
+[data-feel=journal][_nghost-ng-c3900616484]   h3[_ngcontent-ng-c3900616484], [data-feel=journal]   [_nghost-ng-c3900616484]   h3[_ngcontent-ng-c3900616484] {
+  font-size: 1.4rem;
+}
+[data-feel=album][_nghost-ng-c3900616484]   h3[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   h3[_ngcontent-ng-c3900616484] {
+  font-size: 1.4rem;
+}
+
+.day[_ngcontent-ng-c3900616484] {
+  color: var(--accent);
+  font: var(--day);
+}
+[data-feel=glass][_nghost-ng-c3900616484]   .day[_ngcontent-ng-c3900616484], [data-feel=glass]   [_nghost-ng-c3900616484]   .day[_ngcontent-ng-c3900616484] {
+  color: var(--ink);
+}
+[data-feel=album][_nghost-ng-c3900616484]   .day[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   .day[_ngcontent-ng-c3900616484] {
+  color: var(--ink);
+}
+
+.text[_ngcontent-ng-c3900616484] {
+  display: grid;
+  gap: 6px;
+}
+
+figure[_ngcontent-ng-c3900616484] {
+  --height: 56vw;
+}
+[data-feel=journal][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484], [data-feel=journal]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484] {
+  position: relative;
+  border: 10px solid var(--print);
+  border-radius: 2px;
+  box-shadow: 0 3px 14px var(--print-shadow);
+  rotate: -1.1deg;
+}
+[data-feel=journal][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484]::before, [data-feel=journal]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484]::before {
+  position: absolute;
+  z-index: 1;
+  top: -26px;
+  left: 50%;
+  width: 130px;
+  height: 32px;
+  margin-left: -65px;
+  background: var(--tape);
+  rotate: -2deg;
+  content: "";
+}
+figure[_ngcontent-ng-c3900616484] {
+  
+}
+[data-feel=album][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484] {
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+  position: relative;
+  padding: 12px;
+  rotate: -1deg;
+}
+[data-feel=album][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484]::before, [data-feel=album]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484]::before {
+  position: absolute;
+  z-index: 1;
+  top: -17px;
+  left: 50%;
+  width: 130px;
+  height: 32px;
+  margin-left: -65px;
+  background: var(--tape);
+  rotate: -2deg;
+  content: "";
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=album][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484]::before, [data-feel=album]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484]::before {
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+}
+[data-feel=album][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484]::before, [data-feel=album]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484]::before {
+  box-shadow: var(--tape-edge);
+}
+@media (width < 800px) {
+  [data-feel=album][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484] {
+    padding: 8px;
+    border-radius: 26px;
+    rotate: -0.7deg;
+  }
+}
+[data-feel=journal][_nghost-ng-c3900616484]   li[_ngcontent-ng-c3900616484]:nth-child(even)   figure[_ngcontent-ng-c3900616484], [data-feel=journal]   [_nghost-ng-c3900616484]   li[_ngcontent-ng-c3900616484]:nth-child(even)   figure[_ngcontent-ng-c3900616484] {
+  rotate: 1.2deg;
+}
+[data-feel=album][_nghost-ng-c3900616484]   li[_ngcontent-ng-c3900616484]:nth-child(even)   figure[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   li[_ngcontent-ng-c3900616484]:nth-child(even)   figure[_ngcontent-ng-c3900616484] {
+  rotate: 1deg;
+}
+@media (width < 800px) {
+  [data-feel=album][_nghost-ng-c3900616484]   li[_ngcontent-ng-c3900616484]:nth-child(even)   figure[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   li[_ngcontent-ng-c3900616484]:nth-child(even)   figure[_ngcontent-ng-c3900616484] {
+    rotate: 0.7deg;
+  }
+}
+
+.photo[_ngcontent-ng-c3900616484] {
+  position: relative;
+  overflow: hidden;
+  height: var(--height);
+  border-radius: var(--radius);
+}
+[data-feel=journal][_nghost-ng-c3900616484]   .photo[_ngcontent-ng-c3900616484], [data-feel=journal]   [_nghost-ng-c3900616484]   .photo[_ngcontent-ng-c3900616484] {
+  border-radius: 0;
+}
+[data-feel=album][_nghost-ng-c3900616484]   .photo[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   .photo[_ngcontent-ng-c3900616484] {
+  border-radius: 20px;
+}
+
+
+li[_ngcontent-ng-c3900616484] {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: start;
+  padding-bottom: 32px;
+}
+
+figure[_ngcontent-ng-c3900616484] {
+  grid-column: 2;
+  margin-top: 14px;
+  
+}
+[data-feel=journal][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484], [data-feel=journal]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484] {
+  margin-top: 32px;
+}
+[data-feel=album][_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484], [data-feel=album]   [_nghost-ng-c3900616484]   figure[_ngcontent-ng-c3900616484] {
+  margin-top: 32px;
+}
+
+
+@media (width >= 800px) {
+  li[_ngcontent-ng-c3900616484]:not(.large) {
+    grid-template-columns: 1fr 100px 1fr;
+    align-items: center;
+    padding: 22px 0;
+  }
+  li[_ngcontent-ng-c3900616484]:not(.large)    > *[_ngcontent-ng-c3900616484] {
+    grid-row: 1;
+  }
+  li[_ngcontent-ng-c3900616484]:not(.large)   .dot[_ngcontent-ng-c3900616484] {
+    grid-column: 2;
+    justify-self: center;
+  }
+  li[_ngcontent-ng-c3900616484]:not(.large)   .text[_ngcontent-ng-c3900616484] {
+    grid-column: 3;
+  }
+  li[_ngcontent-ng-c3900616484]:not(.large)   figure[_ngcontent-ng-c3900616484] {
+    --height: 300px;
+    grid-column: 1;
+    margin: 0;
+  }
+  li[_ngcontent-ng-c3900616484]:not(.large):nth-child(even)   .text[_ngcontent-ng-c3900616484] {
+    grid-column: 1;
+    text-align: right;
+  }
+  li[_ngcontent-ng-c3900616484]:not(.large):nth-child(even)   figure[_ngcontent-ng-c3900616484] {
+    grid-column: 3;
+  }
+  li[_ngcontent-ng-c3900616484]:not(.large):nth-child(3n+1)   .dot[_ngcontent-ng-c3900616484] {
+    translate: -22px;
+  }
+  li[_ngcontent-ng-c3900616484]:not(.large):nth-child(3n)   .dot[_ngcontent-ng-c3900616484] {
+    translate: 22px;
+  }
+  .large[_ngcontent-ng-c3900616484] {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 26px 0;
+  }
+  .large[_ngcontent-ng-c3900616484]   figure[_ngcontent-ng-c3900616484] {
+    --height: min(64vw, 560px);
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .large[_ngcontent-ng-c3900616484]   .text[_ngcontent-ng-c3900616484] {
+    grid-row: 3;
+    justify-self: start;
+    max-width: 430px;
+    margin-top: 16px;
+  }
+}</style><style ng-app-id="ng">
+[_nghost-ng-c4215484253] {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: block;
+}
+
+.bar[_ngcontent-ng-c4215484253] {
+  display: grid;
+  grid-template-columns: 92px auto 1fr 12.5em;
+  gap: 16px;
+  align-items: center;
+  height: 68px;
+  padding-right: var(--side);
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=glass][_nghost-ng-c4215484253]   .bar[_ngcontent-ng-c4215484253], [data-feel=glass]   [_nghost-ng-c4215484253]   .bar[_ngcontent-ng-c4215484253] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=album][_nghost-ng-c4215484253]   .bar[_ngcontent-ng-c4215484253], [data-feel=album]   [_nghost-ng-c4215484253]   .bar[_ngcontent-ng-c4215484253] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+
+.photo[_ngcontent-ng-c4215484253] {
+  position: relative;
+  height: 100%;
+}
+
+a[_ngcontent-ng-c4215484253] {
+  font: var(--heading) 1.2rem/1.1 var(--font-head);
+  text-decoration: none;
+}
+a[_ngcontent-ng-c4215484253]:hover {
+  text-decoration: underline;
+}
+
+.profile[_ngcontent-ng-c4215484253] {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 340px);
+  height: 34px;
+}
+
+svg[_ngcontent-ng-c4215484253] {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+polyline[_ngcontent-ng-c4215484253] {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.marker[_ngcontent-ng-c4215484253] {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--teal);
+  translate: -50% -50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marker[_ngcontent-ng-c4215484253] {
+    transition: left 0.3s, top 0.3s;
+  }
+}
+
+p[_ngcontent-ng-c4215484253] {
+  grid-column: -2;
+  font-weight: var(--label);
+  line-height: 1.25;
+  text-align: right;
+}
+
+@media (width < 800px) {
+  .bar[_ngcontent-ng-c4215484253] {
+    grid-template-columns: 1fr 1fr auto;
+    gap: 14px;
+    padding-left: var(--side);
+  }
+  .photo[_ngcontent-ng-c4215484253] {
+    display: none;
+  }
+  a[_ngcontent-ng-c4215484253] {
+    font-size: 1rem;
+  }
+  p[_ngcontent-ng-c4215484253] {
+    max-width: 7.5em;
+    font-size: 0.9375rem;
+  }
+}</style><style ng-app-id="ng">
+[_nghost-ng-c2125812185] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.line[_ngcontent-ng-c2125812185] {
+  position: absolute;
+  z-index: -1;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+.line[_ngcontent-ng-c2125812185]   path[_ngcontent-ng-c2125812185] {
+  fill: none;
+  stroke: var(--track-ahead);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 11;
+}
+.line[_ngcontent-ng-c2125812185]   .walked[_ngcontent-ng-c2125812185], .line[_ngcontent-ng-c2125812185]   .edge[_ngcontent-ng-c2125812185] {
+  stroke: var(--track);
+  stroke-width: 6;
+  stroke-dasharray: var(--length);
+  stroke-dashoffset: var(--remaining);
+}
+.line[_ngcontent-ng-c2125812185]   .edge[_ngcontent-ng-c2125812185] {
+  display: none;
+}
+[data-feel=journal][_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .walked[_ngcontent-ng-c2125812185], [data-feel=journal]   [_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .walked[_ngcontent-ng-c2125812185] {
+  stroke-width: 5;
+}
+.line[_ngcontent-ng-c2125812185] {
+  
+}
+[data-feel=glass][_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   path[_ngcontent-ng-c2125812185], [data-feel=glass]   [_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   path[_ngcontent-ng-c2125812185] {
+  stroke-width: 4.5;
+}
+[data-feel=glass][_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .walked[_ngcontent-ng-c2125812185], [data-feel=glass]   [_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .walked[_ngcontent-ng-c2125812185] {
+  stroke-width: 5.5;
+}
+[data-feel=glass][_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .edge[_ngcontent-ng-c2125812185], [data-feel=glass]   [_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .edge[_ngcontent-ng-c2125812185] {
+  display: inline;
+  stroke: var(--track-edge);
+  stroke-width: 10;
+}
+[data-feel=album][_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   path[_ngcontent-ng-c2125812185], [data-feel=album]   [_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   path[_ngcontent-ng-c2125812185] {
+  stroke-width: 4.5;
+}
+[data-feel=album][_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .walked[_ngcontent-ng-c2125812185], [data-feel=album]   [_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .walked[_ngcontent-ng-c2125812185] {
+  stroke-width: 5.5;
+}
+[data-feel=album][_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .edge[_ngcontent-ng-c2125812185], [data-feel=album]   [_nghost-ng-c2125812185]   .line[_ngcontent-ng-c2125812185]   .edge[_ngcontent-ng-c2125812185] {
+  display: inline;
+  stroke: var(--track-edge);
+  stroke-width: 10;
+}
+
+.traveller[_ngcontent-ng-c2125812185] {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.traveller[_ngcontent-ng-c2125812185]   svg[_ngcontent-ng-c2125812185] {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px var(--behind), var(--glow, 0 0 rgba(0, 0, 0, 0));
+  color: var(--on-teal);
+  translate: -50% -50%;
+}
+.traveller[_ngcontent-ng-c2125812185] {
+  
+}
+.traveller.over-photo[_ngcontent-ng-c2125812185]   svg[_ngcontent-ng-c2125812185] {
+  box-shadow: var(--halo);
+}
+@media (width < 800px) {
+  .traveller[_ngcontent-ng-c2125812185]   svg[_ngcontent-ng-c2125812185] {
+    width: 36px;
+    height: 36px;
+    padding: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .traveller[_ngcontent-ng-c2125812185]   svg[_ngcontent-ng-c2125812185] {
+    transition: box-shadow 0.35s;
+    animation: hop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1);
+  }
+  @keyframes hop {
+    from {
+      scale: 0.5;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .traveller[_ngcontent-ng-c2125812185] {
+    display: none;
+  }
+  .line[_ngcontent-ng-c2125812185]   :is(.walked[_ngcontent-ng-c2125812185], .edge[_ngcontent-ng-c2125812185]) {
+    stroke-dashoffset: 0;
+  }
+}</style></head>
+  <body><!--nghm-->
+    <app-root ng-version="22.3.4" ngh="7" ng-server-context="ssr-analog"><router-outlet></router-outlet><app-place-page _nghost-ng-c2081105155="" ngh="6"><app-backdrop _ngcontent-ng-c2081105155="" aria-hidden="true" _nghost-ng-c1496393465="" ngh="0"><div _ngcontent-ng-c1496393465="" class="photos"><div _ngcontent-ng-c1496393465="" style="background-image: url(&quot;flou/trois-cols/gokyo-sunset.webp&quot;);"></div><!----></div><div _ngcontent-ng-c1496393465="" class="lines"></div><div _ngcontent-ng-c1496393465="" class="light"></div><div _ngcontent-ng-c1496393465="" class="stars"></div></app-backdrop><app-site-header _ngcontent-ng-c2081105155="" _nghost-ng-c3183770082="" ngh="2"><header _ngcontent-ng-c3183770082=""><a _ngcontent-ng-c3183770082="" routerlink="/" aria-label="1001 Marches, accueil" class="logo" href="/1001marches/" jsaction="click:;"><svg _ngcontent-ng-c3183770082="" viewBox="0 0 8087 1640" aria-hidden="true"><use _ngcontent-ng-c3183770082="" href="logo.svg#logo"></use></svg></a><nav _ngcontent-ng-c3183770082="" aria-label="Explorer"><a _ngcontent-ng-c3183770082="" routerlink="/" href="/1001marches/#trois-cols" jsaction="click:;"><svg _ngcontent-ng-c3183770082="" aria-hidden="true"><use _ngcontent-ng-c3183770082="" href="icons.svg#timeline"></use></svg> Fil du temps </a><a _ngcontent-ng-c3183770082="" href="/1001marches/pays/nepal" jsaction="click:;"><svg _ngcontent-ng-c3183770082="" aria-hidden="true"><use _ngcontent-ng-c3183770082="" href="icons.svg#map"></use></svg> Carte </a><a _ngcontent-ng-c3183770082="" routerlink="/photos" href="/1001marches/photos" jsaction="click:;"><svg _ngcontent-ng-c3183770082="" aria-hidden="true"><use _ngcontent-ng-c3183770082="" href="icons.svg#photos"></use></svg> Photos </a></nav><app-look-picker _ngcontent-ng-c3183770082="" _nghost-ng-c1650963904="" ngh="1"><button _ngcontent-ng-c1650963904="" type="button" popovertarget="look"><svg _ngcontent-ng-c1650963904="" viewBox="0 0 24 24" aria-hidden="true"><circle _ngcontent-ng-c1650963904="" cx="12" cy="12" r="9"></circle><path _ngcontent-ng-c1650963904="" d="M12 3a9 9 0 0 1 0 18z"></path></svg><span _ngcontent-ng-c1650963904="">Apparence</span></button><div _ngcontent-ng-c1650963904="" id="look" popover="" role="group" aria-label="Apparence"><fieldset _ngcontent-ng-c1650963904="" class="modes"><legend _ngcontent-ng-c1650963904="">Clair ou sombre</legend><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="mode" checked="" jsaction="change:;"><span _ngcontent-ng-c1650963904="" class="sample">Clair</span></label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="mode" jsaction="change:;"><span _ngcontent-ng-c1650963904="" class="sample">Sombre</span></label><!----></fieldset><fieldset _ngcontent-ng-c1650963904=""><legend _ngcontent-ng-c1650963904="">Style</legend><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="clean" data-mode="light">Aa</span> Clean </label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="journal" data-mode="light">Aa</span> Journal </label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="glass" data-mode="light">Aa</span> Glass </label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="lumen" data-mode="light">Aa</span> Lumen </label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" checked="" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="album" data-mode="light">Aa</span> Album </label><!----></fieldset></div></app-look-picker><!----></header></app-site-header><main _ngcontent-ng-c2081105155=""><section _ngcontent-ng-c2081105155="" id="debut" class="hero"><img _ngcontent-ng-c2081105155="" fill="" priority="" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="Le lac turquoise et le village de Gokyo au coucher du soleil, au pied des sommets enneigés" loading="eager" fetchpriority="high" decoding="sync" ng-img="true" src="photos/trois-cols/gokyo-sunset-1280.webp" srcset="photos/trois-cols/gokyo-sunset-640.webp 640w, photos/trois-cols/gokyo-sunset-1280.webp 1280w, photos/trois-cols/gokyo-sunset-2048.webp 2048w" style="position: absolute; width: 100%; height: 100%; inset: 0;"><div _ngcontent-ng-c2081105155="" class="panel"><p _ngcontent-ng-c2081105155="" class="kind"> Trek, Népal, 31 octobre – 1er décembre 2022 </p><h1 _ngcontent-ng-c2081105155="">Le trek des Trois Cols</h1><p _ngcontent-ng-c2081105155="">Un mois à pied de Jiri à Phaplu, par trois cols à plus de 5&nbsp;300&nbsp;mètres, avec l’Everest en chemin.</p><dl _ngcontent-ng-c2081105155="" class="facts"><div _ngcontent-ng-c2081105155=""><dt _ngcontent-ng-c2081105155="">Distance</dt><dd _ngcontent-ng-c2081105155="">350 km</dd></div><div _ngcontent-ng-c2081105155=""><dt _ngcontent-ng-c2081105155="">Durée</dt><dd _ngcontent-ng-c2081105155="">32 jours</dd></div><div _ngcontent-ng-c2081105155=""><dt _ngcontent-ng-c2081105155="">Montée</dt><dd _ngcontent-ng-c2081105155="">22 896 m</dd></div><!----></dl></div></section><section _ngcontent-ng-c2081105155="" class="know"><h2 _ngcontent-ng-c2081105155="">Bon à savoir</h2><dl _ngcontent-ng-c2081105155="" class="details"><div _ngcontent-ng-c2081105155=""><dt _ngcontent-ng-c2081105155="">Point culminant</dt><dd _ngcontent-ng-c2081105155="">Kala Patthar, 5 648&nbsp;m</dd></div><!----><div _ngcontent-ng-c2081105155=""><dt _ngcontent-ng-c2081105155="">Le plus dur</dt><dd _ngcontent-ng-c2081105155="">L’altitude, l’air froid et sec, et le rhume.</dd></div><div _ngcontent-ng-c2081105155=""><dt _ngcontent-ng-c2081105155="">En altitude</dt><dd _ngcontent-ng-c2081105155="">Neuf passages au-dessus de 5&nbsp;000&nbsp;mètres, et plusieurs jours de repos pour s’y habituer.</dd></div><div _ngcontent-ng-c2081105155=""><dt _ngcontent-ng-c2081105155="">Où dormir</dt><dd _ngcontent-ng-c2081105155="">Dans des lodges, et parfois chez l’habitant.</dd></div><div _ngcontent-ng-c2081105155=""><dt _ngcontent-ng-c2081105155="">À emporter</dt><dd _ngcontent-ng-c2081105155="">De petits crampons, pour le glacier du Cho La.</dd></div><!----></dl></section><!----><section _ngcontent-ng-c2081105155="" class="story"><h2>Pourquoi partir de Jiri</h2>
+<p>Partis de Katmandou un vendredi matin, on est arrivés à Jiri huit heures d’autobus plus tard. Cœurs sensibles s’abstenir&nbsp;!</p>
+<p>La première semaine est beaucoup moins touristique que le reste. Pourquoi&nbsp;? Parce qu’on fait à pied ce qu’on aurait pu faire en avion&nbsp;: la plupart des gens volent jusqu’à Lukla et commencent là. Mais comme on avait le temps, et envie de voir du pays, on a commencé tout doucement, question de s’acclimater, de voir les gens et la jungle, et de se faire des cuisses d’acier.</p>
+<p>Entre les forêts de rhododendrons, les bananiers, les chèvres et les yaks, il y a de quoi parcourir des kilomètres sans penser à ses ampoules. Et au Pikey Peak, réveil à 4 h et montée à la frontale, pour voir les plus hauts sommets du monde s’éclairer les uns après les autres.</p>
+<h2>S’habituer à l’altitude</h2>
+<p>Un homme rencontré en chemin nous l’a sagement rappelé&nbsp;: «&nbsp;l’altitude doit être traitée avec respect&nbsp;». Alors on monte lentement, avec des jours de repos et des marches plus haut que le village où l’on dort.</p>
+<p>Le froid, on connaît, on vient du Québec. Mais se lever quand il fait -4 degrés dans la chambre, ça reste un défi&nbsp;! En altitude, pas d’arbres, donc pas de bois&nbsp;: on se réchauffe le soir autour d’un poêle à bouses de yak, séchées au soleil. L’air est froid, sec et plein de poussière, et on a fini par attraper le rhume, comme beaucoup de monde là-haut. Plus on montait, moins on dormait, et moins on dormait, plus le rhume empirait. Vous avez compris&nbsp;!</p>
+<h2>Les trois cols</h2>
+<p>Le premier, le Kongma La, est souvent considéré comme le plus exigeant. Plus bas, ça aurait été une marche de routine. Mais à plus de 5 000 mètres, avec nos gros sacs, c’était un sacré défi pour nos petits poumons. Un pied devant l’autre, on s’est rendus là-haut, face à un petit lac d’un bleu éclatant.</p>
+<p>Le Cho La passe pour le plus technique, parce qu’il faut traverser un glacier. Honnêtement, ça n’a rien de sorcier, à condition d’avoir de petits crampons. Certains avaient plutôt enfilé des chaussettes par-dessus leurs bottes... On a dû ravaler un fou rire en voyant un groupe tomber sur les fesses, les uns après les autres. Personne de blessé, à part leur orgueil&nbsp;!</p>
+<p>Le Renjo La est le plus facile des trois, on confirme. On n’oublie pas de se retourner, pour voir le lac turquoise de Gokyo disparaître au loin. C’était notre dernier passage au-dessus de 5 000 mètres, et on est repartis avec un brin de nostalgie.</p>
+<h2>Le retour</h2>
+<p>Après des semaines à être essoufflés à chaque pas, la descente a été presque irréelle&nbsp;: on enchaînait les kilomètres comme jamais, sans les voir passer. Presque 90 en cinq jours, avec un petit détour par Lukla, pour voir la piste de son fameux aéroport, «&nbsp;le plus dangereux du monde&nbsp;». Longue (courte&nbsp;!) de 460 mètres, elle était à la hauteur de nos attentes.</p>
+<p>À Phaplu, on s’est réveillés le premier matin avec une drôle de sensation&nbsp;: pas de bottes à enfiler, pas besoin de marcher... Après 32 jours et 350 kilomètres, on avait terminé, on avait réussi.</p>
+</section><app-trail _ngcontent-ng-c2081105155="" _nghost-ng-c3900616484="" ngh="5"><section _ngcontent-ng-c3900616484=""><app-trail-bar _ngcontent-ng-c3900616484="" _nghost-ng-c4215484253="" ngh="3"><div _ngcontent-ng-c4215484253="" class="bar"><div _ngcontent-ng-c4215484253="" class="photo"><img _ngcontent-ng-c4215484253="" alt="" fill="" sizes="auto, 10vw" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/gokyo-sunset-1280.webp" srcset="photos/trois-cols/gokyo-sunset-640.webp 640w, photos/trois-cols/gokyo-sunset-1280.webp 1280w, photos/trois-cols/gokyo-sunset-2048.webp 2048w" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div><a _ngcontent-ng-c4215484253="" fragment="debut" href="/1001marches/lieux/trois-cols#debut" jsaction="click:;"> Le trek des Trois Cols<span _ngcontent-ng-c4215484253="" class="visually-hidden">, revenir en haut de la page</span></a><div _ngcontent-ng-c4215484253="" aria-hidden="true" class="profile"><svg _ngcontent-ng-c4215484253="" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline _ngcontent-ng-c4215484253="" points="0,100 10,50.62370062370062 20,57.38045738045738 30,32.17255717255718 40,2.650727650727646 50,2.546777546777548 60,0 70,5.92515592515592 80,23.33679833679834 90,7.484407484407484"></polyline></svg><div _ngcontent-ng-c4215484253="" class="marker" style="left: 0%; top: 100%;"></div><!----></div><!----><p _ngcontent-ng-c4215484253=""> Jour 1 sur 32, 1 800&nbsp;m <!----><!----></p><!----></div></app-trail-bar><h2 _ngcontent-ng-c3900616484="" id="trail">Jour après jour</h2><div _ngcontent-ng-c3900616484="" class="steps"><app-drawn-line _ngcontent-ng-c3900616484="" aria-hidden="true" _nghost-ng-c2125812185="" ngh="4"><svg _ngcontent-ng-c2125812185="" class="line" style="--length: 0; --remaining: 0;"><path _ngcontent-ng-c2125812185="" d=""></path><path _ngcontent-ng-c2125812185="" class="edge" d=""></path><path _ngcontent-ng-c2125812185="" class="walked" d=""></path></svg><!----></app-drawn-line><ol _ngcontent-ng-c3900616484="" aria-labelledby="trail"><li _ngcontent-ng-c3900616484="" class=""><div _ngcontent-ng-c3900616484="" class="dot reached"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jour 1,  <!----> 1 800&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">De Jiri à Shivalaya</h3><p _ngcontent-ng-c3900616484="">Le trek commence loin avant Lukla, où beaucoup de marcheurs arrivent en avion. La première semaine traverse des forêts et des villages peu fréquentés.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="Coucher de soleil sur les maisons et les collines de Jiri" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/jiri-1280.webp" srcset="photos/trois-cols/jiri-640.webp 640w, photos/trois-cols/jiri-1280.webp 1280w, photos/trois-cols/jiri-2048.webp 2048w" sizes="auto, (width &lt; 800px) 100vw, 33vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class="large"><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jours 5 à 6,  <!----> 3 700&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Camp de base du Pikey Peak</h3><p _ngcontent-ng-c3900616484="">Deux nuits au pied du Pikey Peak. Du sommet, à 4&nbsp;065&nbsp;mètres, la vue au lever du soleil va jusqu’à l’Everest.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="L’Everest et ses voisins aux premières lueurs du jour" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/everest-sunrise-1280.webp" srcset="photos/trois-cols/everest-sunrise-640.webp 640w, photos/trois-cols/everest-sunrise-1280.webp 1280w, photos/trois-cols/everest-sunrise-2048.webp 2048w" sizes="auto, (width &lt; 1080px) 100vw, 70vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class=""><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jours 13 à 15,  <!----> 3 440&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Namche Bazaar</h3><p _ngcontent-ng-c3900616484="">Un grand village sherpa, à l’entrée du parc national de Sagarmatha. Deux jours de pause pour s’habituer à l’altitude.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="Les toits bleus et rouges de Namche Bazaar au lever du soleil" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/namche-1280.webp" srcset="photos/trois-cols/namche-640.webp 640w, photos/trois-cols/namche-1280.webp 1280w, photos/trois-cols/namche-2048.webp 2048w" sizes="auto, (width &lt; 800px) 100vw, 33vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class=""><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jours 17 à 18,  <!----> 4 410&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Dingboche</h3><p _ngcontent-ng-c3900616484="">L’Ama Dablam, 6&nbsp;812&nbsp;mètres, domine le chemin. Au-dessus du village, le Nangkartshang est le premier passage à plus de 5&nbsp;000&nbsp;mètres.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="La pointe enneigée de l’Ama Dablam" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/ama-dablam-1280.webp" srcset="photos/trois-cols/ama-dablam-640.webp 640w, photos/trois-cols/ama-dablam-1280.webp 1280w, photos/trois-cols/ama-dablam-2048.webp 2048w" sizes="auto, (width &lt; 800px) 100vw, 33vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class=""><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jour 20,  <!----> 5 546&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Chukhung Ri</h3><p _ngcontent-ng-c3900616484="">Un aller-retour depuis Chukhung avec un sac léger, pour s’acclimater avant le premier col&nbsp;: environ 800&nbsp;mètres de montée.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="Sommets et glaciers depuis la montée du Chukhung Ri" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/chukhung-ri-1280.webp" srcset="photos/trois-cols/chukhung-ri-640.webp 640w, photos/trois-cols/chukhung-ri-1280.webp 1280w, photos/trois-cols/chukhung-ri-2048.webp 2048w" sizes="auto, (width &lt; 800px) 100vw, 33vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class="large"><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jour 21,  <!----> 5 550&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Kongma La</h3><p _ngcontent-ng-c3900616484="">Le premier col, et le plus exigeant&nbsp;: une dizaine de kilomètres et plus de 900&nbsp;mètres de montée entre Chukhung et Lobuche.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="Le lac à moitié gelé du Kongma La, entouré de montagnes" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/kongma-la-1280.webp" srcset="photos/trois-cols/kongma-la-640.webp 640w, photos/trois-cols/kongma-la-1280.webp 1280w, photos/trois-cols/kongma-la-2048.webp 2048w" sizes="auto, (width &lt; 1080px) 100vw, 70vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class=""><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jour 22,  <!----> 5 648&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Kala Patthar</h3><p _ngcontent-ng-c3900616484="">Le point le plus haut du trek. L’Everest est juste en face, avec le Nuptse à côté.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="L’Everest et le Nuptse depuis le Kala Patthar" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/everest-1280.webp" srcset="photos/trois-cols/everest-640.webp 640w, photos/trois-cols/everest-1280.webp 1280w, photos/trois-cols/everest-2048.webp 2048w" sizes="auto, (width &lt; 800px) 100vw, 33vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class=""><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jour 25,  <!----> 5 420&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Cho La</h3><p _ngcontent-ng-c3900616484="">Le deuxième col. Par le côté est, il faut traverser un glacier, et les crampons sont bien utiles.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="Le glacier du Cho La sous un ciel bleu" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/cho-la-1280.webp" srcset="photos/trois-cols/cho-la-640.webp 640w, photos/trois-cols/cho-la-1280.webp 1280w, photos/trois-cols/cho-la-2048.webp 2048w" sizes="auto, (width &lt; 800px) 100vw, 33vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class="large"><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jour 26,  <!----> 4 750&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Gokyo</h3><p _ngcontent-ng-c3900616484="">Un village au bord d’un lac turquoise, de l’autre côté du glacier Ngozumba.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="Le village de Gokyo au bord de son lac turquoise" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/gokyo-1280.webp" srcset="photos/trois-cols/gokyo-640.webp 640w, photos/trois-cols/gokyo-1280.webp 1280w, photos/trois-cols/gokyo-2048.webp 2048w" sizes="auto, (width &lt; 1080px) 100vw, 70vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class=""><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jour 27,  <!----> 5 360&nbsp;m </p><!----><h3 _ngcontent-ng-c3900616484="">Renjo La</h3><p _ngcontent-ng-c3900616484="">Le troisième col, et le plus facile. En montant, le lac de Gokyo reste longtemps en vue.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="Le lac de Gokyo qui s’éloigne sur le chemin du Renjo La" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/renjo-la-1280.webp" srcset="photos/trois-cols/renjo-la-640.webp 640w, photos/trois-cols/renjo-la-1280.webp 1280w, photos/trois-cols/renjo-la-2048.webp 2048w" sizes="auto, (width &lt; 800px) 100vw, 33vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><li _ngcontent-ng-c3900616484="" class="large"><div _ngcontent-ng-c3900616484="" class="dot"></div><div _ngcontent-ng-c3900616484="" class="text"><p _ngcontent-ng-c3900616484="" class="day"> Jours 28 à 32 <!---->  </p><!----><h3 _ngcontent-ng-c3900616484="">Lukla, puis Phaplu</h3><p _ngcontent-ng-c3900616484="">Presque 90&nbsp;kilomètres en cinq jours. Un détour par Lukla, à 2&nbsp;860&nbsp;mètres, pour voir sa piste d’atterrissage de 460&nbsp;mètres, et le trek se termine à Phaplu.</p></div><figure _ngcontent-ng-c3900616484=""><div _ngcontent-ng-c3900616484="" class="photo"><img _ngcontent-ng-c3900616484="" fill="" alt="Coucher de soleil sur les montagnes près de Taksindu" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/taksindu-1280.webp" srcset="photos/trois-cols/taksindu-640.webp 640w, photos/trois-cols/taksindu-1280.webp 1280w, photos/trois-cols/taksindu-2048.webp 2048w" sizes="auto, (width &lt; 1080px) 100vw, 70vw" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></figure></li><!----></ol></div></section></app-trail><!----><section _ngcontent-ng-c2081105155="" class="more"><h2 _ngcontent-ng-c2081105155="">D’autres photos</h2><ul _ngcontent-ng-c2081105155=""><li _ngcontent-ng-c2081105155=""><div _ngcontent-ng-c2081105155="" class="photo"><img _ngcontent-ng-c2081105155="" fill="" sizes="auto, (width &lt; 800px) 100vw, 33vw" alt="Un long pont suspendu vers une maison dans les rizières" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/bridge-1280.webp" srcset="photos/trois-cols/bridge-640.webp 640w, photos/trois-cols/bridge-1280.webp 1280w, photos/trois-cols/bridge-2048.webp 2048w" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></li><li _ngcontent-ng-c2081105155=""><div _ngcontent-ng-c2081105155="" class="photo"><img _ngcontent-ng-c2081105155="" fill="" sizes="auto, (width &lt; 800px) 100vw, 33vw" alt="Une mer de nuages au coucher du soleil" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/clouds-1280.webp" srcset="photos/trois-cols/clouds-640.webp 640w, photos/trois-cols/clouds-1280.webp 1280w, photos/trois-cols/clouds-2048.webp 2048w" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></li><li _ngcontent-ng-c2081105155=""><div _ngcontent-ng-c2081105155="" class="photo"><img _ngcontent-ng-c2081105155="" fill="" sizes="auto, (width &lt; 800px) 100vw, 33vw" alt="Des gentianes bleues dans l’herbe" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/gentian-1280.webp" srcset="photos/trois-cols/gentian-640.webp 640w, photos/trois-cols/gentian-1280.webp 1280w, photos/trois-cols/gentian-2048.webp 2048w" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></li><li _ngcontent-ng-c2081105155=""><div _ngcontent-ng-c2081105155="" class="photo"><img _ngcontent-ng-c2081105155="" fill="" sizes="auto, (width &lt; 800px) 100vw, 33vw" alt="Des drapeaux de prière au-dessus du lac du Kongma La" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/prayer-flags-1280.webp" srcset="photos/trois-cols/prayer-flags-640.webp 640w, photos/trois-cols/prayer-flags-1280.webp 1280w, photos/trois-cols/prayer-flags-2048.webp 2048w" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></li><li _ngcontent-ng-c2081105155=""><div _ngcontent-ng-c2081105155="" class="photo"><img _ngcontent-ng-c2081105155="" fill="" sizes="auto, (width &lt; 800px) 100vw, 33vw" alt="Le lac de Gokyo vu par la fenêtre de la chambre" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/gokyo-window-1280.webp" srcset="photos/trois-cols/gokyo-window-640.webp 640w, photos/trois-cols/gokyo-window-1280.webp 1280w, photos/trois-cols/gokyo-window-2048.webp 2048w" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></li><li _ngcontent-ng-c2081105155=""><div _ngcontent-ng-c2081105155="" class="photo"><img _ngcontent-ng-c2081105155="" fill="" sizes="auto, (width &lt; 800px) 100vw, 33vw" alt="La piste de Lukla, qui plonge vers la vallée" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/lukla-1280.webp" srcset="photos/trois-cols/lukla-640.webp 640w, photos/trois-cols/lukla-1280.webp 1280w, photos/trois-cols/lukla-2048.webp 2048w" style="position: absolute; width: 100%; height: 100%; inset: 0;"></div></li><!----></ul></section><!----></main></app-place-page><!----></app-root>
+    <script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["pointermove","click","change"],[]);</script>
+  
+
+<script id="ng-state" type="application/json">{"__nghData__":[{"t":{"2":"t0"},"c":{"2":[{"i":"t0","r":1}]}},{"t":{"11":"t1","16":"t2"},"c":{"11":[{"i":"t1","r":1,"x":2}],"16":[{"i":"t2","r":1,"x":5}]}},{"t":{"19":"t3"},"c":{"19":[]}},{"t":{"7":"t34","8":"t35"},"c":{"7":[{"i":"t34","r":1,"t":{"3":"t40"},"c":{"3":[{"i":"t40","r":1}]}}],"8":[{"i":"t35","r":1,"t":{"1":"t36","2":"t37"},"c":{"1":[{"i":"t36","r":1}],"2":[]}}]}},{"t":{"5":"t11"},"c":{"5":[]}},{"t":{"8":"t38"},"c":{"8":[{"i":"t38","r":1,"t":{"4":"t39"},"c":{"4":[{"i":"t39","r":1,"t":{"1":"t41"},"c":{"1":[{"i":"t41","r":1}]}}]},"x":11}]}},{"t":{"15":"t27","16":"t28","18":"t31","19":"t32"},"c":{"15":[{"i":"t27","r":1,"x":3}],"16":[{"i":"t28","r":1,"t":{"4":"t29","6":"t30"},"c":{"4":[{"i":"t29","r":1}],"6":[{"i":"t30","r":1,"x":4}]}}],"18":[{"i":"t31","r":1}],"19":[{"i":"t32","r":1,"t":{"5":"t33"},"c":{"5":[{"i":"t33","r":1,"x":6}]}}]}},{"c":{"0":[{"i":"c2081105155","r":1}]}}]}</script></body></html>

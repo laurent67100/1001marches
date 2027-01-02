@@ -1,0 +1,1091 @@
+<!DOCTYPE html><!-- The look of a new visitor. --><html lang="fr" data-feel="album" data-mode="light"><head>
+    <meta charset="utf-8">
+    <title>Photos de voyage | 1001 Marches</title>
+    <base href="/1001marches/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      // The remembered look, before anything shows: the site's own scripts come too late for that.
+      // src/app/look/look.service.ts reads it from here, and remembers the next one.
+      try {
+        const look = /^(clean|journal|glass|lumen|album) (light|dark)$/.exec(
+          localStorage.getItem('look'),
+        );
+        if (look) Object.assign(document.documentElement.dataset, { feel: look[1], mode: look[2] });
+      } catch {
+        // The browser blocks storage: nothing is remembered.
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/1001marches/favicon.svg">
+    <script type="module" crossorigin="" src="/1001marches/assets/index-5gvZHIsh.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/1001marches/assets/index-CodNsSuc.css">
+  <style ng-app-id="ng">
+main[_ngcontent-ng-c1701168903] {
+  position: relative;
+  padding: clamp(20px, 3vw, 40px) var(--side) 80px;
+}
+
+h1[_ngcontent-ng-c1701168903] {
+  margin-bottom: 18px;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.filters[_ngcontent-ng-c1701168903] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  justify-items: start;
+}
+@media (width < 800px) {
+  .filters[_ngcontent-ng-c1701168903] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.row[_ngcontent-ng-c1701168903] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  
+}
+@media (width < 800px) {
+  .row[_ngcontent-ng-c1701168903] {
+    flex-wrap: nowrap;
+    width: calc(100% + 2 * var(--side));
+    margin: -6px calc(-1 * var(--side));
+    padding: 6px var(--side);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .row[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903] {
+    flex: none;
+  }
+}
+
+.tags[_ngcontent-ng-c1701168903] {
+  grid-column: 1/-1;
+}
+
+.filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], select[_ngcontent-ng-c1701168903] {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink);
+  background: var(--card);
+  font: var(--label) 1rem/1.4 var(--font-body);
+  cursor: pointer;
+}
+.filters[_ngcontent-ng-c1701168903]   button[aria-pressed=true][_ngcontent-ng-c1701168903], .result[_ngcontent-ng-c1701168903]   button[aria-pressed=true][_ngcontent-ng-c1701168903], select[aria-pressed=true][_ngcontent-ng-c1701168903] {
+  border-color: var(--teal);
+  color: var(--on-teal);
+  background: var(--teal);
+}
+[data-feel=journal][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=journal]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=journal][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=journal]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=journal][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903], [data-feel=journal]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903] {
+  border: 2px solid var(--ink);
+  border-radius: 255px 18px 225px 18px/18px 225px 18px 255px;
+}
+[data-feel=glass][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=glass]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=glass][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=glass]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=glass][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903], [data-feel=glass]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903] {
+  border-color: transparent;
+  box-shadow: var(--rim);
+}
+[data-feel=album][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=album]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=album][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=album]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=album][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903], [data-feel=album]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903] {
+  border-color: transparent;
+  box-shadow: var(--rim);
+}
+[data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903] {
+  position: relative;
+  isolation: isolate;
+}
+[data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg in oklab, transparent 0%, color-mix(in srgb, var(--light-1) 35%, transparent) 8%, var(--light-1) 19%, var(--light-2) 33%, var(--light-3) 46%, color-mix(in srgb, var(--light-3) 35%, transparent) 57%, transparent 66%) 125% 0/180% 100% repeat-x;
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]::before {
+    transition: opacity 0.5s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]::before, [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]::before {
+    background-position-x: 0;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:focus-visible::before {
+    opacity: 50%;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:hover::before, [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:focus-visible::before {
+    animation: _ngcontent-ng-c1701168903_pass 1.3s linear infinite;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible:not(:hover)::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible:not(:hover)::before, [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible:not(:hover)::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:focus-visible:not(:hover)::before, [data-feel=lumen][_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:focus-visible:not(:hover)::before, [data-feel=lumen]   [_nghost-ng-c1701168903]   select[_ngcontent-ng-c1701168903]:focus-visible:not(:hover)::before {
+    animation-iteration-count: 1.56;
+    animation-fill-mode: forwards;
+  }
+}
+[data-feel=lumen][_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[aria-pressed=true][_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   .filters[_ngcontent-ng-c1701168903]   button[aria-pressed=true][_ngcontent-ng-c1701168903], [data-feel=lumen][_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[aria-pressed=true][_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   .result[_ngcontent-ng-c1701168903]   button[aria-pressed=true][_ngcontent-ng-c1701168903], [data-feel=lumen][_nghost-ng-c1701168903]   select[aria-pressed=true][_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   select[aria-pressed=true][_ngcontent-ng-c1701168903] {
+  --light-1: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) calc(h + 36.75));
+  --light-2: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) h);
+  --light-3: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.8) calc(h - 105));
+}
+
+small[_ngcontent-ng-c1701168903] {
+  margin-left: 4px;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+option[_ngcontent-ng-c1701168903] {
+  color: CanvasText;
+  background: Canvas;
+}
+
+.result[_ngcontent-ng-c1701168903] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 44px;
+  margin: 18px 0;
+}
+.result[_ngcontent-ng-c1701168903]   p[_ngcontent-ng-c1701168903] {
+  font-weight: var(--label-strong);
+}
+
+
+ul[_ngcontent-ng-c1701168903] {
+  --line-height: 240px;
+  --edge: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+@media (width < 800px) {
+  ul[_ngcontent-ng-c1701168903] {
+    --line-height: 180px;
+    gap: 14px;
+  }
+}
+[data-feel=glass][_nghost-ng-c1701168903]   ul[_ngcontent-ng-c1701168903], [data-feel=glass]   [_nghost-ng-c1701168903]   ul[_ngcontent-ng-c1701168903] {
+  --edge: 8px;
+}
+[data-feel=album][_nghost-ng-c1701168903]   ul[_ngcontent-ng-c1701168903], [data-feel=album]   [_nghost-ng-c1701168903]   ul[_ngcontent-ng-c1701168903] {
+  --edge: 8px;
+}
+[data-feel=lumen][_nghost-ng-c1701168903]   ul[_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   ul[_ngcontent-ng-c1701168903] {
+  --edge: var(--frame-width);
+}
+ul[_ngcontent-ng-c1701168903] {
+  
+}
+ul[_ngcontent-ng-c1701168903]::after {
+  flex: 1000000 0 0;
+  content: "";
+}
+
+li[_ngcontent-ng-c1701168903] {
+  
+  flex: calc(100 * var(--ratio)) 1 calc(var(--ratio) * var(--line-height) + 2 * var(--edge));
+  max-width: 100%;
+  padding: var(--edge);
+}
+[data-feel=glass][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903], [data-feel=glass]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903] {
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+  
+  box-shadow: var(--rim);
+}
+[data-feel=album][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903], [data-feel=album]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903] {
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--rim), var(--drop);
+  
+  box-shadow: var(--rim);
+}
+[data-feel=album][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903], [data-feel=album]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903] {
+  rotate: -0.5deg;
+}
+[data-feel=journal][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903], [data-feel=journal]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903] {
+  rotate: -0.6deg;
+}
+[data-feel=lumen][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903] {
+  isolation: isolate;
+  border: 0;
+  border-radius: var(--frame-radius);
+  background: radial-gradient(75% 62% at 18% 112%, color-mix(in srgb, var(--light-1) var(--light-at-rest), transparent), transparent), radial-gradient(75% 55% at 92% 114%, color-mix(in srgb, var(--light-3) var(--light-at-rest), transparent), transparent), var(--card);
+  box-shadow: inset 0 0 0 var(--frame-width) var(--frame);
+}
+[data-feel=album][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]:nth-child(even), [data-feel=album]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]:nth-child(even) {
+  rotate: 0.5deg;
+}
+[data-feel=journal][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]:nth-child(even), [data-feel=journal]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]:nth-child(even) {
+  rotate: 0.7deg;
+}
+li[_ngcontent-ng-c1701168903]   a[_ngcontent-ng-c1701168903] {
+  display: block;
+  overflow: hidden;
+  padding: 6px 4px 2px;
+  font-weight: var(--label);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+li[_ngcontent-ng-c1701168903]   a[_ngcontent-ng-c1701168903]:hover {
+  text-decoration: underline;
+}
+li[_ngcontent-ng-c1701168903]   a[_ngcontent-ng-c1701168903]:focus-visible {
+  outline-offset: -2px;
+}
+li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903] {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--wash);
+  cursor: zoom-in;
+}
+[data-feel=journal][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=journal]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903] {
+  border: 10px solid var(--print);
+  border-radius: 2px;
+  box-shadow: 0 3px 14px var(--print-shadow);
+}
+[data-feel=glass][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=glass]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903] {
+  border-radius: 16px;
+}
+[data-feel=album][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=album]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903] {
+  border-radius: 16px;
+}
+[data-feel=lumen][_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903], [data-feel=lumen]   [_nghost-ng-c1701168903]   li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903] {
+  border-radius: calc(var(--frame-radius) - var(--frame-width));
+}
+@media (prefers-reduced-motion: no-preference) {
+  li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]   img[_ngcontent-ng-c1701168903] {
+    transition: scale 0.4s;
+  }
+}
+li[_ngcontent-ng-c1701168903]   button[_ngcontent-ng-c1701168903]:hover   img[_ngcontent-ng-c1701168903] {
+  scale: 1.04;
+}
+
+@keyframes _ngcontent-ng-c1701168903_pass {
+  to {
+    background-position-x: -100%;
+  }
+}</style><style ng-app-id="ng">
+div[_ngcontent-ng-c1496393465] {
+  display: none;
+  pointer-events: none;
+}
+
+[data-feel=glass][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465], [data-feel=glass]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465] {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  
+  height: 100lvh;
+}
+[data-feel=glass][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465], [data-feel=glass]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465] {
+  position: absolute;
+  inset: -2%;
+  display: block;
+  background: center/cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=glass][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465]    + div[_ngcontent-ng-c1496393465], [data-feel=glass]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465]    + div[_ngcontent-ng-c1496393465] {
+    animation: _ngcontent-ng-c1496393465_appear 0.9s;
+  }
+}
+[data-feel=glass][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]::after, [data-feel=glass]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]::after {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  content: "";
+}
+[data-feel=album][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465], [data-feel=album]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465] {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  
+  height: 100lvh;
+}
+[data-feel=album][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465], [data-feel=album]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465] {
+  position: absolute;
+  inset: -2%;
+  display: block;
+  background: center/cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=album][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465]    + div[_ngcontent-ng-c1496393465], [data-feel=album]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]   div[_ngcontent-ng-c1496393465]    + div[_ngcontent-ng-c1496393465] {
+    animation: _ngcontent-ng-c1496393465_appear 0.9s;
+  }
+}
+[data-feel=album][_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]::after, [data-feel=album]   [_nghost-ng-c1496393465]   .photos[_ngcontent-ng-c1496393465]::after {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  content: "";
+}
+
+@keyframes _ngcontent-ng-c1496393465_appear {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-feel=lumen][_nghost-ng-c1496393465]   .lines[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .lines[_ngcontent-ng-c1496393465] {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  background: var(--lines) 50% 0/1200px;
+}
+
+
+.beside-path[_ngcontent-ng-c1496393465] {
+  --from: calc(41.7% + 110px);
+  opacity: 0.6;
+  mask: linear-gradient(90deg, transparent var(--from), #000 calc(var(--from) + 34%));
+}
+@media (width < 800px) {
+  .beside-path[_ngcontent-ng-c1496393465] {
+    --from: 76px;
+  }
+}
+
+.light[_ngcontent-ng-c1496393465], .stars[_ngcontent-ng-c1496393465] {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+}
+
+[data-feel=lumen][_nghost-ng-c1496393465]   .light[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .light[_ngcontent-ng-c1496393465] {
+  display: block;
+  background: var(--stars), radial-gradient(380px at var(--x, 70%) var(--y, 30%), color-mix(in srgb, var(--light-2) 70%, transparent), transparent), radial-gradient(520px at calc(var(--x, 70%) + 160px) calc(var(--y, 30%) + 60px), color-mix(in srgb, var(--light-1) 50%, transparent), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feel=lumen][_nghost-ng-c1496393465]   .light[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .light[_ngcontent-ng-c1496393465] {
+    --x: 70% !important;
+    --y: 30% !important;
+  }
+}
+
+
+[data-feel=lumen][_nghost-ng-c1496393465]   .stars[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .stars[_ngcontent-ng-c1496393465] {
+  display: block;
+  background: var(--bright-stars);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c1496393465]   .stars[_ngcontent-ng-c1496393465], [data-feel=lumen]   [_nghost-ng-c1496393465]   .stars[_ngcontent-ng-c1496393465] {
+    animation: _ngcontent-ng-c1496393465_twinkle 4.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes _ngcontent-ng-c1496393465_twinkle {
+  from {
+    opacity: 0.35;
+  }
+}</style><style ng-app-id="ng">
+header[_ngcontent-ng-c3183770082] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  padding: 0 var(--side);
+  background: var(--card);
+}
+@media (width < 800px) {
+  header[_ngcontent-ng-c3183770082] {
+    justify-content: center;
+  }
+}
+[data-feel=glass][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082], [data-feel=glass]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082] {
+  background: none;
+  
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=glass][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before, [data-feel=glass]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+[data-feel=glass][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before, [data-feel=glass]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--card);
+  content: "";
+}
+[data-feel=album][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082], [data-feel=album]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082] {
+  background: none;
+  
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=album][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before, [data-feel=album]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+[data-feel=album][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before, [data-feel=album]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--card);
+  content: "";
+}
+@media (width >= 800px) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   header[_ngcontent-ng-c3183770082] {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+nav[_ngcontent-ng-c3183770082] {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--wash);
+}
+nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  font-weight: var(--label-strong);
+  text-decoration: none;
+}
+nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover {
+  background: var(--pale);
+}
+nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082] {
+  color: var(--on-teal);
+  background: var(--teal);
+}
+[data-feel=journal][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082], [data-feel=journal]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082] {
+  border: 2px solid var(--ink);
+  border-radius: 255px 18px 225px 18px/18px 225px 18px 255px;
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082] {
+  position: relative;
+  isolation: isolate;
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg in oklab, transparent 0%, color-mix(in srgb, var(--light-1) 35%, transparent) 8%, var(--light-1) 19%, var(--light-2) 33%, var(--light-3) 46%, color-mix(in srgb, var(--light-3) 35%, transparent) 57%, transparent 66%) 125% 0/180% 100% repeat-x;
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before {
+    transition: opacity 0.5s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]::before {
+    background-position-x: 0;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible::before {
+    opacity: 50%;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible::before {
+    animation: _ngcontent-ng-c3183770082_pass 1.3s linear infinite;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible:not(:hover)::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082]:focus-visible:not(:hover)::before {
+    animation-iteration-count: 1.56;
+    animation-fill-mode: forwards;
+  }
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082]   a[aria-current][_ngcontent-ng-c3183770082] {
+  --light-1: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) calc(h + 36.75));
+  --light-2: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) h);
+  --light-3: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.8) calc(h - 105));
+}
+nav[_ngcontent-ng-c3183770082]   svg[_ngcontent-ng-c3183770082] {
+  width: 20px;
+  height: 20px;
+}
+@media (width >= 800px) {
+  [data-feel=journal][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=journal]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+    background: none;
+  }
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+  background: var(--frame);
+}
+@media (width < 800px) {
+  nav[_ngcontent-ng-c3183770082] {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    gap: 6px;
+    height: var(--tabs);
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--card);
+  }
+  nav[_ngcontent-ng-c3183770082]   a[_ngcontent-ng-c3183770082] {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 6px;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+}
+@media (width < 800px) and (not (prefers-reduced-transparency: reduce)) {
+  [data-feel=glass][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=glass]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+@media (width < 800px) and (not (prefers-reduced-transparency: reduce)) {
+  [data-feel=album][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=album]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+@media (width < 800px) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   nav[_ngcontent-ng-c3183770082] {
+    background: var(--card);
+  }
+}
+
+app-look-picker[_ngcontent-ng-c3183770082] {
+  margin: 0 -12px 0 8px;
+}
+@media (width < 800px) {
+  app-look-picker[_ngcontent-ng-c3183770082] {
+    position: absolute;
+    right: 8px;
+    margin: 0;
+  }
+}
+
+.logo[_ngcontent-ng-c3183770082]   svg[_ngcontent-ng-c3183770082] {
+  display: block;
+  width: auto;
+  height: 52px;
+}
+@media (width < 800px) {
+  .logo[_ngcontent-ng-c3183770082]   svg[_ngcontent-ng-c3183770082] {
+    height: 44px;
+  }
+}
+
+button[_ngcontent-ng-c3183770082] {
+  position: fixed;
+  z-index: 20;
+  right: var(--side);
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px 0 14px;
+  border: 0;
+  border-radius: 99px;
+  color: var(--on-teal);
+  background: var(--teal);
+  box-shadow: 0 4px 18px var(--shadow);
+  font: var(--label-strong) 1rem/1.4 var(--font-body);
+  cursor: pointer;
+}
+button[_ngcontent-ng-c3183770082]:hover {
+  text-decoration: underline;
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082] {
+  --light-1: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) calc(h + 36.75));
+  --light-2: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) h);
+  --light-3: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.8) calc(h - 105));
+  position: relative;
+  isolation: isolate;
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg in oklab, transparent 0%, color-mix(in srgb, var(--light-1) 35%, transparent) 8%, var(--light-1) 19%, var(--light-2) 33%, var(--light-3) 46%, color-mix(in srgb, var(--light-3) 35%, transparent) 57%, transparent 66%) 125% 0/180% 100% repeat-x;
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before {
+    transition: opacity 0.5s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]::before {
+    background-position-x: 0;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible::before {
+    opacity: 50%;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:hover::before, [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible::before {
+    animation: _ngcontent-ng-c3183770082_pass 1.3s linear infinite;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible:not(:hover)::before, [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082]:focus-visible:not(:hover)::before {
+    animation-iteration-count: 1.56;
+    animation-fill-mode: forwards;
+  }
+}
+[data-feel=lumen][_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082], [data-feel=lumen]   [_nghost-ng-c3183770082]   button[_ngcontent-ng-c3183770082] {
+  position: fixed;
+}
+button[_ngcontent-ng-c3183770082]   svg[_ngcontent-ng-c3183770082] {
+  width: 22px;
+  height: 22px;
+}
+@media (width < 800px) {
+  button[_ngcontent-ng-c3183770082] {
+    right: 12px;
+    bottom: calc(12px + var(--tabs));
+    justify-content: center;
+    width: 48px;
+    padding: 0;
+  }
+  button[_ngcontent-ng-c3183770082]   span[_ngcontent-ng-c3183770082] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@keyframes _ngcontent-ng-c3183770082_pass {
+  to {
+    background-position-x: -100%;
+  }
+}</style><style ng-app-id="ng">
+dialog[_ngcontent-ng-c2521452408] {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  color: var(--ink);
+  background: var(--page);
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=glass][_nghost-ng-c2521452408]   dialog[_ngcontent-ng-c2521452408], [data-feel=glass]   [_nghost-ng-c2521452408]   dialog[_ngcontent-ng-c2521452408] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+[data-feel=glass][_nghost-ng-c2521452408]   dialog[_ngcontent-ng-c2521452408], [data-feel=glass]   [_nghost-ng-c2521452408]   dialog[_ngcontent-ng-c2521452408] {
+  background: var(--card);
+}
+@media not (prefers-reduced-transparency: reduce) {
+  [data-feel=album][_nghost-ng-c2521452408]   dialog[_ngcontent-ng-c2521452408], [data-feel=album]   [_nghost-ng-c2521452408]   dialog[_ngcontent-ng-c2521452408] {
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+  }
+}
+[data-feel=album][_nghost-ng-c2521452408]   dialog[_ngcontent-ng-c2521452408], [data-feel=album]   [_nghost-ng-c2521452408]   dialog[_ngcontent-ng-c2521452408] {
+  background: var(--card);
+}
+dialog[open][_ngcontent-ng-c2521452408] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[_ngcontent-ng-c2521452408] {
+    transition: opacity 0.2s;
+  }
+  @starting-style {
+    dialog[_ngcontent-ng-c2521452408] {
+      opacity: 0;
+    }
+  }
+}
+
+.bar[_ngcontent-ng-c2521452408] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px var(--side);
+  font-weight: var(--label-strong);
+}
+
+.stage[_ngcontent-ng-c2521452408] {
+  display: grid;
+  place-items: center;
+}
+
+
+figure[_ngcontent-ng-c2521452408] {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  width: min(100vw, (100dvh - 200px) * var(--ratio), var(--largest));
+  padding-bottom: 16px;
+}
+@media (width >= 800px) {
+  figure[_ngcontent-ng-c2521452408] {
+    width: min(100vw - 176px, (100dvh - 170px) * var(--ratio), var(--largest));
+  }
+}
+
+.photo[_ngcontent-ng-c2521452408] {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  background-size: cover;
+}
+@media (width >= 800px) {
+  .photo[_ngcontent-ng-c2521452408] {
+    border-radius: var(--radius);
+  }
+}
+
+figcaption[_ngcontent-ng-c2521452408] {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  width: max-content;
+  max-width: min(100vw - 24px, 46rem);
+  text-align: center;
+  text-wrap: balance;
+}
+figcaption[_ngcontent-ng-c2521452408]   a[_ngcontent-ng-c2521452408] {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  font-weight: var(--label-strong);
+}
+
+button[_ngcontent-ng-c2521452408] {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink);
+  background: var(--card);
+  font: var(--label) 1rem/1.4 var(--font-body);
+  cursor: pointer;
+}
+button[aria-pressed=true][_ngcontent-ng-c2521452408] {
+  border-color: var(--teal);
+  color: var(--on-teal);
+  background: var(--teal);
+}
+[data-feel=journal][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408], [data-feel=journal]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408] {
+  border: 2px solid var(--ink);
+  border-radius: 255px 18px 225px 18px/18px 225px 18px 255px;
+}
+[data-feel=glass][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408], [data-feel=glass]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408] {
+  border-color: transparent;
+  box-shadow: var(--rim);
+}
+[data-feel=album][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408], [data-feel=album]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408] {
+  border-color: transparent;
+  box-shadow: var(--rim);
+}
+[data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408], [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408] {
+  position: relative;
+  isolation: isolate;
+}
+[data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]::before, [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg in oklab, transparent 0%, color-mix(in srgb, var(--light-1) 35%, transparent) 8%, var(--light-1) 19%, var(--light-2) 33%, var(--light-3) 46%, color-mix(in srgb, var(--light-3) 35%, transparent) 57%, transparent 66%) 125% 0/180% 100% repeat-x;
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]::before, [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]::before {
+    transition: opacity 0.5s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]::before, [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]::before {
+    background-position-x: 0;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:hover::before, [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:hover::before, [data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:focus-visible::before {
+    opacity: 50%;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:hover::before, [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:hover::before, [data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:focus-visible::before, [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:focus-visible::before {
+    animation: _ngcontent-ng-c2521452408_pass 1.3s linear infinite;
+  }
+}
+@media (hover: hover) {
+  [data-feel=lumen][_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:focus-visible:not(:hover)::before, [data-feel=lumen]   [_nghost-ng-c2521452408]   button[_ngcontent-ng-c2521452408]:focus-visible:not(:hover)::before {
+    animation-iteration-count: 1.56;
+    animation-fill-mode: forwards;
+  }
+}
+[data-feel=lumen][_nghost-ng-c2521452408]   button[aria-pressed=true][_ngcontent-ng-c2521452408], [data-feel=lumen]   [_nghost-ng-c2521452408]   button[aria-pressed=true][_ngcontent-ng-c2521452408] {
+  --light-1: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) calc(h + 36.75));
+  --light-2: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.9) h);
+  --light-3: oklch(from var(--teal) calc(l + 0.06) calc(c * 0.8) calc(h - 105));
+}
+button[_ngcontent-ng-c2521452408] {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+.previous[_ngcontent-ng-c2521452408], .next[_ngcontent-ng-c2521452408] {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  translate: 0 -50%;
+}
+[data-feel=lumen][_nghost-ng-c2521452408]   .previous[_ngcontent-ng-c2521452408], [data-feel=lumen]   [_nghost-ng-c2521452408]   .previous[_ngcontent-ng-c2521452408], [data-feel=lumen][_nghost-ng-c2521452408]   .next[_ngcontent-ng-c2521452408], [data-feel=lumen]   [_nghost-ng-c2521452408]   .next[_ngcontent-ng-c2521452408] {
+  position: fixed;
+}
+.previous[_ngcontent-ng-c2521452408], .next[_ngcontent-ng-c2521452408] {
+  
+}
+@media (width < 800px) {
+  .previous[_ngcontent-ng-c2521452408], .next[_ngcontent-ng-c2521452408] {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    left: 12px;
+    translate: none;
+  }
+}
+
+.next[_ngcontent-ng-c2521452408] {
+  right: 20px;
+  left: auto;
+}
+@media (width < 800px) {
+  .next[_ngcontent-ng-c2521452408] {
+    right: 12px;
+    left: auto;
+  }
+}
+
+svg[_ngcontent-ng-c2521452408] {
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes _ngcontent-ng-c2521452408_pass {
+  to {
+    background-position-x: -100%;
+  }
+}</style><style ng-app-id="ng">
+button[_ngcontent-ng-c1650963904] {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  color: var(--ink);
+  background: none;
+  font: var(--label-strong) 1.0625rem/1.5 var(--font-body);
+  cursor: pointer;
+}
+button[_ngcontent-ng-c1650963904]:hover {
+  background: var(--pale);
+}
+button[_ngcontent-ng-c1650963904]   svg[_ngcontent-ng-c1650963904] {
+  width: 22px;
+  height: 22px;
+}
+@media (width < 800px) {
+  button[_ngcontent-ng-c1650963904] {
+    padding: 0;
+  }
+  button[_ngcontent-ng-c1650963904]   span[_ngcontent-ng-c1650963904] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+circle[_ngcontent-ng-c1650963904] {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+}
+
+path[_ngcontent-ng-c1650963904] {
+  fill: currentcolor;
+}
+
+[popover][_ngcontent-ng-c1650963904] {
+  position: fixed;
+  inset: calc(var(--header) + 6px) max(16px, var(--side) - 12px) auto auto;
+  width: 392px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100svh - var(--header) - 24px);
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  color: var(--ink);
+  background: var(--background);
+  box-shadow: 0 14px 44px var(--shadow);
+  font: 400 1rem/1.4 var(--font-body);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 38%, transparent) transparent;
+}
+[data-feel=glass][_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904], [data-feel=glass]   [_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904] {
+  background: var(--solid);
+}
+[data-feel=album][_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904], [data-feel=album]   [_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904] {
+  background: var(--solid);
+}
+[data-feel=lumen][_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904], [data-feel=lumen]   [_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904] {
+  isolation: isolate;
+  border: 0;
+  border-radius: var(--frame-radius);
+  background: radial-gradient(75% 62% at 18% 112%, color-mix(in srgb, var(--light-1) var(--light-at-rest), transparent), transparent), radial-gradient(75% 55% at 92% 114%, color-mix(in srgb, var(--light-3) var(--light-at-rest), transparent), transparent), var(--card);
+  box-shadow: inset 0 0 0 var(--frame-width) var(--frame);
+  padding: 26px;
+}
+@media (width < 800px) {
+  [data-feel=lumen][_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904], [data-feel=lumen]   [_nghost-ng-c1650963904]   [popover][_ngcontent-ng-c1650963904] {
+    padding: 20px;
+  }
+}
+@media (width < 800px) {
+  [popover][_ngcontent-ng-c1650963904] {
+    inset: calc(var(--header) + 2px) 10px auto;
+    width: auto;
+  }
+}
+
+fieldset[_ngcontent-ng-c1650963904] {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+fieldset[_ngcontent-ng-c1650963904]    + fieldset[_ngcontent-ng-c1650963904] {
+  margin-top: 16px;
+}
+
+legend[_ngcontent-ng-c1650963904] {
+  padding: 0 0 6px;
+  font-weight: 700;
+}
+
+label[_ngcontent-ng-c1650963904] {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+label[_ngcontent-ng-c1650963904]:has(:checked) {
+  font-weight: 700;
+}
+
+
+input[_ngcontent-ng-c1650963904] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sample[_ngcontent-ng-c1650963904] {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  height: 52px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--background);
+  box-shadow: inset 0 -6px var(--teal), inset 0 0 0 1px var(--line);
+  font: var(--heading) 1.35rem/1 var(--font-head);
+}
+.modes[_ngcontent-ng-c1650963904]   .sample[_ngcontent-ng-c1650963904] {
+  height: 44px;
+  border-radius: 10px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 600 1rem/1 var(--font-body);
+}
+[_ngcontent-ng-c1650963904]:checked    + .sample[_ngcontent-ng-c1650963904] {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+[_ngcontent-ng-c1650963904]:focus-visible    + .sample[_ngcontent-ng-c1650963904] {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+.sample[data-feel=glass][_ngcontent-ng-c1650963904], .sample[data-feel=album][_ngcontent-ng-c1650963904] {
+  background: var(--sample);
+}</style><meta name="description" content="Montagnes, lacs, plages, rizières et villages : toutes les photos des voyages, à trier par thème, par pays ou par type de lieu." data-analog-route-meta=""><meta property="og:type" content="website" data-analog-route-meta=""><meta property="og:site_name" content="1001 Marches" data-analog-route-meta=""><meta property="og:locale" content="fr_FR" data-analog-route-meta=""><meta property="og:title" content="Photos de voyage" data-analog-route-meta=""><meta property="og:description" content="Montagnes, lacs, plages, rizières et villages : toutes les photos des voyages, à trier par thème, par pays ou par type de lieu." data-analog-route-meta=""><meta property="og:url" content="https://laurent67100.github.io/1001marches/photos" data-analog-route-meta=""><meta property="og:image" content="https://laurent67100.github.io/1001marches/partage/ha-giang.jpg" data-analog-route-meta=""><meta property="og:image:width" content="1200" data-analog-route-meta=""><meta property="og:image:height" content="630" data-analog-route-meta=""><meta property="og:image:alt" content="Les toits rouges et verts de Tam Son, entre des collines en forme de cône" data-analog-route-meta=""><link rel="canonical" href="https://laurent67100.github.io/1001marches/photos"><link _ngcontent-ng-c1701168903="" as="image" href="photos/ha-giang/tam-son-1280.webp" rel="preload" fetchpriority="high" imagesizes="(width &lt; 800px) 95vw, 427px" imagesrcset="photos/ha-giang/tam-son-640.webp 640w, photos/ha-giang/tam-son-1280.webp 1280w, photos/ha-giang/tam-son-2048.webp 2048w"><link _ngcontent-ng-c1701168903="" as="image" href="photos/ha-giang/mountain-road-1280.webp" rel="preload" fetchpriority="high" imagesizes="(width &lt; 800px) 95vw, 427px" imagesrcset="photos/ha-giang/mountain-road-640.webp 640w, photos/ha-giang/mountain-road-1280.webp 1280w, photos/ha-giang/mountain-road-2048.webp 2048w"><link _ngcontent-ng-c1701168903="" as="image" href="photos/ha-giang/valley-village-1280.webp" rel="preload" fetchpriority="high" imagesizes="(width &lt; 800px) 95vw, 425px" imagesrcset="photos/ha-giang/valley-village-640.webp 640w, photos/ha-giang/valley-village-1280.webp 1280w, photos/ha-giang/valley-village-2048.webp 2048w"></head>
+  <body><!--nghm-->
+    <app-root ng-version="22.3.4" ngh="5" ng-server-context="ssr-analog"><router-outlet></router-outlet><app-photos-page _nghost-ng-c1701168903="" ngh="4"><app-backdrop _ngcontent-ng-c1701168903="" aria-hidden="true" _nghost-ng-c1496393465="" ngh="0"><div _ngcontent-ng-c1496393465="" class="photos"><div _ngcontent-ng-c1496393465="" style="background-image: url(&quot;flou/ha-giang/tam-son.webp&quot;);"></div><!----></div><div _ngcontent-ng-c1496393465="" class="lines"></div><div _ngcontent-ng-c1496393465="" class="light"></div><div _ngcontent-ng-c1496393465="" class="stars"></div></app-backdrop><app-site-header _ngcontent-ng-c1701168903="" view="photos" _nghost-ng-c3183770082="" ngh="2"><header _ngcontent-ng-c3183770082=""><a _ngcontent-ng-c3183770082="" routerlink="/" aria-label="1001 Marches, accueil" class="logo" href="/1001marches/" jsaction="click:;"><svg _ngcontent-ng-c3183770082="" viewBox="0 0 8087 1640" aria-hidden="true"><use _ngcontent-ng-c3183770082="" href="logo.svg#logo"></use></svg></a><nav _ngcontent-ng-c3183770082="" aria-label="Explorer"><a _ngcontent-ng-c3183770082="" routerlink="/" href="/1001marches/" jsaction="click:;"><svg _ngcontent-ng-c3183770082="" aria-hidden="true"><use _ngcontent-ng-c3183770082="" href="icons.svg#timeline"></use></svg> Fil du temps </a><a _ngcontent-ng-c3183770082="" href="/1001marches/carte" jsaction="click:;"><svg _ngcontent-ng-c3183770082="" aria-hidden="true"><use _ngcontent-ng-c3183770082="" href="icons.svg#map"></use></svg> Carte </a><a _ngcontent-ng-c3183770082="" routerlink="/photos" aria-current="true" href="/1001marches/photos" jsaction="click:;"><svg _ngcontent-ng-c3183770082="" aria-hidden="true"><use _ngcontent-ng-c3183770082="" href="icons.svg#photos"></use></svg> Photos </a></nav><app-look-picker _ngcontent-ng-c3183770082="" _nghost-ng-c1650963904="" ngh="1"><button _ngcontent-ng-c1650963904="" type="button" popovertarget="look"><svg _ngcontent-ng-c1650963904="" viewBox="0 0 24 24" aria-hidden="true"><circle _ngcontent-ng-c1650963904="" cx="12" cy="12" r="9"></circle><path _ngcontent-ng-c1650963904="" d="M12 3a9 9 0 0 1 0 18z"></path></svg><span _ngcontent-ng-c1650963904="">Apparence</span></button><div _ngcontent-ng-c1650963904="" id="look" popover="" role="group" aria-label="Apparence"><fieldset _ngcontent-ng-c1650963904="" class="modes"><legend _ngcontent-ng-c1650963904="">Clair ou sombre</legend><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="mode" checked="" jsaction="change:;"><span _ngcontent-ng-c1650963904="" class="sample">Clair</span></label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="mode" jsaction="change:;"><span _ngcontent-ng-c1650963904="" class="sample">Sombre</span></label><!----></fieldset><fieldset _ngcontent-ng-c1650963904=""><legend _ngcontent-ng-c1650963904="">Style</legend><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="clean" data-mode="light">Aa</span> Clean </label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="journal" data-mode="light">Aa</span> Journal </label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="glass" data-mode="light">Aa</span> Glass </label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="lumen" data-mode="light">Aa</span> Lumen </label><label _ngcontent-ng-c1650963904=""><input _ngcontent-ng-c1650963904="" type="radio" name="feel" checked="" jsaction="change:;"><span _ngcontent-ng-c1650963904="" aria-hidden="true" class="sample" data-feel="album" data-mode="light">Aa</span> Album </label><!----></fieldset></div></app-look-picker><!----></header></app-site-header><main _ngcontent-ng-c1701168903=""><h1 _ngcontent-ng-c1701168903="">Photos</h1><div _ngcontent-ng-c1701168903="" class="filters"><div _ngcontent-ng-c1701168903="" role="group" aria-label="Section" class="row"><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="true" jsaction="click:;"> Tout </button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> Treks et randonnées </button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> Nature </button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> Villes et routes </button><!----></div><select _ngcontent-ng-c1701168903="" aria-label="Voyage" jsaction="change:;"><option _ngcontent-ng-c1701168903="" value="">Tous les voyages</option><option _ngcontent-ng-c1701168903="" value="vietnam-2023"> Vietnam, 2023 </option><option _ngcontent-ng-c1701168903="" value="indonesie-2023"> Indonésie, 2023 </option><option _ngcontent-ng-c1701168903="" value="australie-2023"> Australie, 2023 </option><option _ngcontent-ng-c1701168903="" value="nouvelle-zelande-2023"> Nouvelle-Zélande, 2023 </option><option _ngcontent-ng-c1701168903="" value="nepal-2022"> Népal, 2022 </option><!----></select><div _ngcontent-ng-c1701168903="" role="group" aria-label="Ce que montre la photo" class="row tags"><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> montagne <small _ngcontent-ng-c1701168903="">42</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> nuages <small _ngcontent-ng-c1701168903="">23</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> lac <small _ngcontent-ng-c1701168903="">18</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> vu du ciel <small _ngcontent-ng-c1701168903="">18</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> mer <small _ngcontent-ng-c1701168903="">17</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> plage <small _ngcontent-ng-c1701168903="">15</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> neige <small _ngcontent-ng-c1701168903="">12</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> forêt <small _ngcontent-ng-c1701168903="">12</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> lever ou coucher de soleil <small _ngcontent-ng-c1701168903="">10</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> village <small _ngcontent-ng-c1701168903="">8</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> rizière <small _ngcontent-ng-c1701168903="">7</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> animal <small _ngcontent-ng-c1701168903="">7</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> fleur <small _ngcontent-ng-c1701168903="">7</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> ville <small _ngcontent-ng-c1701168903="">6</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> route <small _ngcontent-ng-c1701168903="">6</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> volcan <small _ngcontent-ng-c1701168903="">5</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> palmier <small _ngcontent-ng-c1701168903="">5</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> bateau <small _ngcontent-ng-c1701168903="">4</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> glacier <small _ngcontent-ng-c1701168903="">3</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> arbre <small _ngcontent-ng-c1701168903="">3</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> cascade <small _ngcontent-ng-c1701168903="">3</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> temple <small _ngcontent-ng-c1701168903="">3</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> rivière <small _ngcontent-ng-c1701168903="">2</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> pont <small _ngcontent-ng-c1701168903="">2</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> tente <small _ngcontent-ng-c1701168903="">2</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> grotte <small _ngcontent-ng-c1701168903="">1</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> marché <small _ngcontent-ng-c1701168903="">1</small></button><button _ngcontent-ng-c1701168903="" type="button" aria-pressed="false" jsaction="click:;"> drapeaux de prière <small _ngcontent-ng-c1701168903="">1</small></button><!----></div></div><div _ngcontent-ng-c1701168903="" class="result"><p _ngcontent-ng-c1701168903="" role="status"> 89 photos <!----><!----></p><!----></div><ul _ngcontent-ng-c1701168903=""><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Les toits rouges et verts de Tam Son, entre des collines en forme de cône" loading="eager" fetchpriority="high" decoding="sync" ng-img="true" src="photos/ha-giang/tam-son-1280.webp" srcset="photos/ha-giang/tam-son-640.webp 640w, photos/ha-giang/tam-son-1280.webp 1280w, photos/ha-giang/tam-son-2048.webp 2048w" sizes="(width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ha-giang" jsaction="click:;">La boucle de Hà Giang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une route en lacets sur une crête verte, au bord des nuages" loading="eager" fetchpriority="high" decoding="sync" ng-img="true" src="photos/ha-giang/mountain-road-1280.webp" srcset="photos/ha-giang/mountain-road-640.webp 640w, photos/ha-giang/mountain-road-1280.webp 1280w, photos/ha-giang/mountain-road-2048.webp 2048w" sizes="(width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ha-giang" jsaction="click:;">La boucle de Hà Giang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3272845106934543;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un village au bord des champs, avec des collines rondes dans la brume" loading="eager" fetchpriority="high" decoding="sync" ng-img="true" src="photos/ha-giang/valley-village-1280.webp" srcset="photos/ha-giang/valley-village-640.webp 640w, photos/ha-giang/valley-village-1280.webp 1280w, photos/ha-giang/valley-village-2048.webp 2048w" sizes="(width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ha-giang" jsaction="click:;">La boucle de Hà Giang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.66650390625;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des champs verts et bruns au fond de la vallée de Tam Son" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ha-giang/fields-1280.webp" srcset="photos/ha-giang/fields-640.webp 640w, photos/ha-giang/fields-1280.webp 1280w, photos/ha-giang/fields-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 213px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ha-giang" jsaction="click:;">La boucle de Hà Giang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des rizières en terrasses autour d’un village, vues de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ha-giang/terraces-1280.webp" srcset="photos/ha-giang/terraces-640.webp 640w, photos/ha-giang/terraces-1280.webp 1280w, photos/ha-giang/terraces-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ha-giang" jsaction="click:;">La boucle de Hà Giang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une grande colonne de calcaire dans les grottes de Lung Khuy" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ha-giang/cave-1280.webp" srcset="photos/ha-giang/cave-640.webp 640w, photos/ha-giang/cave-1280.webp 1280w, photos/ha-giang/cave-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ha-giang" jsaction="click:;">La boucle de Hà Giang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.74951171875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un virage au pied de montagnes pointues" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ha-giang/bend-1280.webp" srcset="photos/ha-giang/bend-640.webp 640w, photos/ha-giang/bend-1280.webp 1280w, photos/ha-giang/bend-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ha-giang" jsaction="click:;">La boucle de Hà Giang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.8;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un village au pied de montagnes en forme de cône, sous les nuages" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ha-giang/cone-hills-1280.webp" srcset="photos/ha-giang/cone-hills-640.webp 640w, photos/ha-giang/cone-hills-1280.webp 1280w, photos/ha-giang/cone-hills-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ha-giang" jsaction="click:;">La boucle de Hà Giang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La rivière de Tam Coc entre les rizières et les montagnes de calcaire, en fin de journée" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ninh-binh/tam-coc-1280.webp" srcset="photos/ninh-binh/tam-coc-640.webp 640w, photos/ninh-binh/tam-coc-1280.webp 1280w, photos/ninh-binh/tam-coc-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ninh-binh" jsaction="click:;">Ninh Binh</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75048828125;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une route qui serpente entre les montagnes de calcaire, vue de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ninh-binh/road-1280.webp" srcset="photos/ninh-binh/road-640.webp 640w, photos/ninh-binh/road-1280.webp 1280w, photos/ninh-binh/road-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ninh-binh" jsaction="click:;">Ninh Binh</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.74951171875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une route bordée d’arbres entre deux bras de rivière, vue de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ninh-binh/causeway-1280.webp" srcset="photos/ninh-binh/causeway-640.webp 640w, photos/ninh-binh/causeway-1280.webp 1280w, photos/ninh-binh/causeway-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ninh-binh" jsaction="click:;">Ninh Binh</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75244140625;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La porte de la pagode de Bich Dong, au bout d’un pont de pierre" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ninh-binh/bich-dong-1280.webp" srcset="photos/ninh-binh/bich-dong-640.webp 640w, photos/ninh-binh/bich-dong-1280.webp 1280w, photos/ninh-binh/bich-dong-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ninh-binh" jsaction="click:;">Ninh Binh</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une libellule aux ailes jaunes et noires, sur une brindille" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ninh-binh/dragonfly-1280.webp" srcset="photos/ninh-binh/dragonfly-640.webp 640w, photos/ninh-binh/dragonfly-1280.webp 1280w, photos/ninh-binh/dragonfly-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ninh-binh" jsaction="click:;">Ninh Binh</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des lanternes de toutes les couleurs, allumées dans la nuit" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/ninh-binh/lanterns-1280.webp" srcset="photos/ninh-binh/lanterns-640.webp 640w, photos/ninh-binh/lanterns-1280.webp 1280w, photos/ninh-binh/lanterns-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/ninh-binh" jsaction="click:;">Ninh Binh</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Les collines vertes de l’île de Padar et une plage blanche en arc de cercle" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/padar/viewpoint-1280.webp" srcset="photos/padar/viewpoint-640.webp 640w, photos/padar/viewpoint-1280.webp 1280w, photos/padar/viewpoint-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/padar" jsaction="click:;">L’île de Padar</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.8010416666666667;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une crête rocheuse de l’île de Padar, au-dessus d’une plage et d’une baie bleue" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/padar/ridge-1280.webp" srcset="photos/padar/ridge-640.webp 640w, photos/padar/ridge-1280.webp 1280w, photos/padar/ridge-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/padar" jsaction="click:;">L’île de Padar</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une eau turquoise et ses coraux, le long d’une plage de l’île de Padar" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/padar/reef-1280.webp" srcset="photos/padar/reef-640.webp 640w, photos/padar/reef-1280.webp 1280w, photos/padar/reef-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/padar" jsaction="click:;">L’île de Padar</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un gros rocher à l’entrée d’une baie de l’île de Padar, vu de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/padar/cliff-1280.webp" srcset="photos/padar/cliff-640.webp 640w, photos/padar/cliff-1280.webp 1280w, photos/padar/cliff-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/padar" jsaction="click:;">L’île de Padar</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une plage aux reflets roses, au bord d’une eau turquoise" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/padar/pink-beach-1280.webp" srcset="photos/padar/pink-beach-640.webp 640w, photos/padar/pink-beach-1280.webp 1280w, photos/padar/pink-beach-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/padar" jsaction="click:;">L’île de Padar</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.6666666666666666;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un dragon de Komodo de près, ses griffes posées sur les cailloux" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/padar/dragon-1280.webp" srcset="photos/padar/dragon-640.webp 640w, photos/padar/dragon-1280.webp 1280w, photos/padar/dragon-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 213px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/padar" jsaction="click:;">L’île de Padar</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7998046875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Les rizières en terrasses de Tegalalang, bordées de palmiers, vues de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tegalalang/terraces-1280.webp" srcset="photos/tegalalang/terraces-640.webp 640w, photos/tegalalang/terraces-1280.webp 1280w, photos/tegalalang/terraces-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tegalalang" jsaction="click:;">Les rizières de Tegalalang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7998046875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des rizières en terrasses qui serpentent au fond de la vallée, vues de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tegalalang/valley-1280.webp" srcset="photos/tegalalang/valley-640.webp 640w, photos/tegalalang/valley-1280.webp 1280w, photos/tegalalang/valley-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tegalalang" jsaction="click:;">Les rizières de Tegalalang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Les courbes des rizières et un petit chemin clair, vus à la verticale" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tegalalang/fields-1280.webp" srcset="photos/tegalalang/fields-640.webp 640w, photos/tegalalang/fields-1280.webp 1280w, photos/tegalalang/fields-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tegalalang" jsaction="click:;">Les rizières de Tegalalang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7998046875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="De hauts palmiers au-dessus des rizières en terrasses" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tegalalang/palms-1280.webp" srcset="photos/tegalalang/palms-640.webp 640w, photos/tegalalang/palms-1280.webp 1280w, photos/tegalalang/palms-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tegalalang" jsaction="click:;">Les rizières de Tegalalang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une cabane au toit de chaume parmi les palmiers, au-dessus d’un parasol rose" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tegalalang/hut-1280.webp" srcset="photos/tegalalang/hut-640.webp 640w, photos/tegalalang/hut-1280.webp 1280w, photos/tegalalang/hut-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tegalalang" jsaction="click:;">Les rizières de Tegalalang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une fleur mauve au cœur jaune, la trompette du Bengale" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tegalalang/trumpet-flower-1280.webp" srcset="photos/tegalalang/trumpet-flower-640.webp 640w, photos/tegalalang/trumpet-flower-1280.webp 1280w, photos/tegalalang/trumpet-flower-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tegalalang" jsaction="click:;">Les rizières de Tegalalang</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7998046875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La cascade de Wallaman tombe d’une haute falaise dans un bassin, vue de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/wallaman/from-above-1280.webp" srcset="photos/wallaman/from-above-640.webp 640w, photos/wallaman/from-above-1280.webp 1280w, photos/wallaman/from-above-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/wallaman" jsaction="click:;">Les chutes de Wallaman</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La cascade de Wallaman, d’un seul jet le long de la falaise" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/wallaman/falls-1280.webp" srcset="photos/wallaman/falls-640.webp 640w, photos/wallaman/falls-1280.webp 1280w, photos/wallaman/falls-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/wallaman" jsaction="click:;">Les chutes de Wallaman</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La cascade de Wallaman disparaît dans les nuages, au fond de la vallée" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/wallaman/clouds-1280.webp" srcset="photos/wallaman/clouds-640.webp 640w, photos/wallaman/clouds-1280.webp 1280w, photos/wallaman/clouds-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/wallaman" jsaction="click:;">Les chutes de Wallaman</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7501530924678506;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La forêt tropicale dans la brume" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/wallaman/misty-forest-1280.webp" srcset="photos/wallaman/misty-forest-640.webp 640w, photos/wallaman/misty-forest-1280.webp 1280w, photos/wallaman/misty-forest-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/wallaman" jsaction="click:;">Les chutes de Wallaman</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.5625;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Les racines d’un figuier étrangleur enroulées autour d’un autre arbre" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/wallaman/strangler-fig-1280.webp" srcset="photos/wallaman/strangler-fig-640.webp 640w, photos/wallaman/strangler-fig-1280.webp 1280w, photos/wallaman/strangler-fig-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 180px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/wallaman" jsaction="click:;">Les chutes de Wallaman</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une grande araignée aux longues pattes noires, sur sa toile" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/wallaman/spider-1280.webp" srcset="photos/wallaman/spider-640.webp 640w, photos/wallaman/spider-1280.webp 1280w, photos/wallaman/spider-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/wallaman" jsaction="click:;">Les chutes de Wallaman</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75048828125;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une fleur de grevillea, rose et orange" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/wallaman/grevillea-1280.webp" srcset="photos/wallaman/grevillea-640.webp 640w, photos/wallaman/grevillea-1280.webp 1280w, photos/wallaman/grevillea-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/wallaman" jsaction="click:;">Les chutes de Wallaman</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.2503052503052503;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La longue courbe de sable blanc de Whitehaven Beach, entre la forêt et la mer turquoise" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/whitehaven/bay-1280.webp" srcset="photos/whitehaven/bay-640.webp 640w, photos/whitehaven/bay-1280.webp 1280w, photos/whitehaven/bay-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 400px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/whitehaven" jsaction="click:;">Whitehaven Beach</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une bande de sable blanc entre la forêt et une eau turquoise, vue de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/whitehaven/shore-1280.webp" srcset="photos/whitehaven/shore-640.webp 640w, photos/whitehaven/shore-1280.webp 1280w, photos/whitehaven/shore-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/whitehaven" jsaction="click:;">Whitehaven Beach</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7998046875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le bout de la plage et sa pointe couverte de forêt, vus de haut" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/whitehaven/headland-1280.webp" srcset="photos/whitehaven/headland-640.webp 640w, photos/whitehaven/headland-1280.webp 1280w, photos/whitehaven/headland-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/whitehaven" jsaction="click:;">Whitehaven Beach</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.332465842550423;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une petite île verte bordée de rochers, au milieu des récifs" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/whitehaven/islands-1280.webp" srcset="photos/whitehaven/islands-640.webp 640w, photos/whitehaven/islands-1280.webp 1280w, photos/whitehaven/islands-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 426px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/whitehaven" jsaction="click:;">Whitehaven Beach</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le sable clair et la mer turquoise, sous de gros nuages blancs" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/whitehaven/sand-1280.webp" srcset="photos/whitehaven/sand-640.webp 640w, photos/whitehaven/sand-1280.webp 1280w, photos/whitehaven/sand-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/whitehaven" jsaction="click:;">Whitehaven Beach</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7998046875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une fleur rose à cinq pétales, au milieu de feuilles vertes" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/whitehaven/flower-1280.webp" srcset="photos/whitehaven/flower-640.webp 640w, photos/whitehaven/flower-1280.webp 1280w, photos/whitehaven/flower-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/whitehaven" jsaction="click:;">Whitehaven Beach</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.66650390625;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La crête du Roys Peak et ses sentiers, au-dessus du lac Wanaka" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/roys-peak/ridge-1280.webp" srcset="photos/roys-peak/ridge-640.webp 640w, photos/roys-peak/ridge-1280.webp 1280w, photos/roys-peak/ridge-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 213px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/roys-peak" jsaction="click:;">Roys Peak</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.332465842550423;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un petit oiseau sur un rocher, devant le lac Wanaka et ses îles" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/roys-peak/bird-1280.webp" srcset="photos/roys-peak/bird-640.webp 640w, photos/roys-peak/bird-1280.webp 1280w, photos/roys-peak/bird-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 426px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/roys-peak" jsaction="click:;">Roys Peak</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7998046875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des champs et des collines au bord du lac Wanaka" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/roys-peak/lake-wanaka-1280.webp" srcset="photos/roys-peak/lake-wanaka-640.webp 640w, photos/roys-peak/lake-wanaka-1280.webp 1280w, photos/roys-peak/lake-wanaka-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/roys-peak" jsaction="click:;">Roys Peak</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7998046875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des chaînes de montagnes sèches, les unes derrière les autres" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/roys-peak/ranges-1280.webp" srcset="photos/roys-peak/ranges-640.webp 640w, photos/roys-peak/ranges-1280.webp 1280w, photos/roys-peak/ranges-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/roys-peak" jsaction="click:;">Roys Peak</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un arbre seul dans l’eau du lac Wanaka, sous un ciel rose" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/roys-peak/wanaka-tree-1280.webp" srcset="photos/roys-peak/wanaka-tree-640.webp 640w, photos/roys-peak/wanaka-tree-1280.webp 1280w, photos/roys-peak/wanaka-tree-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/roys-peak" jsaction="click:;">Roys Peak</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le lac Angelus et ses herbes dorées, devant un sommet entouré de brume" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/lac-angelus/morning-1280.webp" srcset="photos/lac-angelus/morning-640.webp 640w, photos/lac-angelus/morning-1280.webp 1280w, photos/lac-angelus/morning-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/lac-angelus" jsaction="click:;">Le lac Angelus</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.7777777777777777;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Les montagnes et la brume se reflètent dans le lac Angelus" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/lac-angelus/reflection-1280.webp" srcset="photos/lac-angelus/reflection-640.webp 640w, photos/lac-angelus/reflection-1280.webp 1280w, photos/lac-angelus/reflection-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 569px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/lac-angelus" jsaction="click:;">Le lac Angelus</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La hutte du lac Angelus, sur une colline qui se reflète dans l’eau avec les nuages" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/lac-angelus/hut-1280.webp" srcset="photos/lac-angelus/hut-640.webp 640w, photos/lac-angelus/hut-1280.webp 1280w, photos/lac-angelus/hut-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/lac-angelus" jsaction="click:;">Le lac Angelus</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le lac Angelus au creux de ses parois de roche, vu depuis le sommet du mont Angelus" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/lac-angelus/crater-lake-1280.webp" srcset="photos/lac-angelus/crater-lake-640.webp 640w, photos/lac-angelus/crater-lake-1280.webp 1280w, photos/lac-angelus/crater-lake-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/lac-angelus" jsaction="click:;">Le lac Angelus</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.80029296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Plusieurs lacs entre des crêtes grises et vertes, vus depuis le mont Angelus" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/lac-angelus/summit-view-1280.webp" srcset="photos/lac-angelus/summit-view-640.webp 640w, photos/lac-angelus/summit-view-1280.webp 1280w, photos/lac-angelus/summit-view-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 256px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/lac-angelus" jsaction="click:;">Le lac Angelus</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.74951171875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="De petites fleurs blanches parmi des plantes alpines en coussin" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/lac-angelus/alpine-flowers-1280.webp" srcset="photos/lac-angelus/alpine-flowers-640.webp 640w, photos/lac-angelus/alpine-flowers-1280.webp 1280w, photos/lac-angelus/alpine-flowers-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/lac-angelus" jsaction="click:;">Le lac Angelus</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.7762359063313096;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Coucher de soleil rose et orange sur le lac Rotoiti" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/lac-angelus/rotoiti-sunset-1280.webp" srcset="photos/lac-angelus/rotoiti-sunset-640.webp 640w, photos/lac-angelus/rotoiti-sunset-1280.webp 1280w, photos/lac-angelus/rotoiti-sunset-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 568px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/lac-angelus" jsaction="click:;">Le lac Angelus</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.322997416020672;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une tente blanche sur le sable doré, face à la mer et à une petite île" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/abel-tasman/tent-1280.webp" srcset="photos/abel-tasman/tent-640.webp 640w, photos/abel-tasman/tent-1280.webp 1280w, photos/abel-tasman/tent-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 423px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/abel-tasman" jsaction="click:;">Abel Tasman Coast Track</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une large baie de sable à marée basse, entourée de forêt" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/abel-tasman/low-tide-1280.webp" srcset="photos/abel-tasman/low-tide-640.webp 640w, photos/abel-tasman/low-tide-1280.webp 1280w, photos/abel-tasman/low-tide-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/abel-tasman" jsaction="click:;">Abel Tasman Coast Track</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.74951171875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une baie turquoise entre des collines couvertes de forêt" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/abel-tasman/lagoon-1280.webp" srcset="photos/abel-tasman/lagoon-640.webp 640w, photos/abel-tasman/lagoon-1280.webp 1280w, photos/abel-tasman/lagoon-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 240px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/abel-tasman" jsaction="click:;">Abel Tasman Coast Track</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des rochers bruns sur une plage de sable, sous un ciel gris et doré" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/abel-tasman/rocks-1280.webp" srcset="photos/abel-tasman/rocks-640.webp 640w, photos/abel-tasman/rocks-1280.webp 1280w, photos/abel-tasman/rocks-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/abel-tasman" jsaction="click:;">Abel Tasman Coast Track</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des arbres accrochés à un grand rocher, au bord de la plage" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/abel-tasman/rock-tree-1280.webp" srcset="photos/abel-tasman/rock-tree-640.webp 640w, photos/abel-tasman/rock-tree-1280.webp 1280w, photos/abel-tasman/rock-tree-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/abel-tasman" jsaction="click:;">Abel Tasman Coast Track</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une tente près de l’eau, avec le soleil juste au-dessus de la mer" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/abel-tasman/tent-sun-1280.webp" srcset="photos/abel-tasman/tent-sun-640.webp 640w, photos/abel-tasman/tent-sun-1280.webp 1280w, photos/abel-tasman/tent-sun-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/abel-tasman" jsaction="click:;">Abel Tasman Coast Track</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.6669921875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un voilier seul sur une mer calme, sous un ciel orangé" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/abel-tasman/sailboat-1280.webp" srcset="photos/abel-tasman/sailboat-640.webp 640w, photos/abel-tasman/sailboat-1280.webp 1280w, photos/abel-tasman/sailboat-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 213px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/abel-tasman" jsaction="click:;">Abel Tasman Coast Track</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.6669921875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un cormoran noir et blanc, de profil sur le sable" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/abel-tasman/cormorant-1280.webp" srcset="photos/abel-tasman/cormorant-640.webp 640w, photos/abel-tasman/cormorant-1280.webp 1280w, photos/abel-tasman/cormorant-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 213px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/abel-tasman" jsaction="click:;">Abel Tasman Coast Track</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5025678650036685;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un lac d’un bleu profond au milieu des collines volcaniques" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tongariro/blue-lake-1280.webp" srcset="photos/tongariro/blue-lake-640.webp 640w, photos/tongariro/blue-lake-1280.webp 1280w, photos/tongariro/blue-lake-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 481px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tongariro" jsaction="click:;">Tongariro Alpine Crossing</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La pente rouge et grise du mont Ngauruhoe, sous un ciel bleu" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tongariro/crater-1280.webp" srcset="photos/tongariro/crater-640.webp 640w, photos/tongariro/crater-1280.webp 1280w, photos/tongariro/crater-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tongariro" jsaction="click:;">Tongariro Alpine Crossing</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le cône du mont Ngauruhoe derrière une plaine de lave et de touffes d’herbe" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tongariro/ngauruhoe-1280.webp" srcset="photos/tongariro/ngauruhoe-640.webp 640w, photos/tongariro/ngauruhoe-1280.webp 1280w, photos/tongariro/ngauruhoe-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tongariro" jsaction="click:;">Tongariro Alpine Crossing</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.7808695652173914;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une fine bande de brume au pied du mont Ngauruhoe" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tongariro/mist-1280.webp" srcset="photos/tongariro/mist-640.webp 640w, photos/tongariro/mist-1280.webp 1280w, photos/tongariro/mist-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 570px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tongariro" jsaction="click:;">Tongariro Alpine Crossing</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.7933450087565674;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des cratères et des pentes de terre rouge, à perte de vue" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/tongariro/red-slopes-1280.webp" srcset="photos/tongariro/red-slopes-640.webp 640w, photos/tongariro/red-slopes-1280.webp 1280w, photos/tongariro/red-slopes-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 574px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/tongariro" jsaction="click:;">Tongariro Alpine Crossing</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le lac turquoise et le village de Gokyo au coucher du soleil, au pied des sommets enneigés" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/gokyo-sunset-1280.webp" srcset="photos/trois-cols/gokyo-sunset-640.webp 640w, photos/trois-cols/gokyo-sunset-1280.webp 1280w, photos/trois-cols/gokyo-sunset-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Coucher de soleil sur les maisons et les collines de Jiri" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/jiri-1280.webp" srcset="photos/trois-cols/jiri-640.webp 640w, photos/trois-cols/jiri-1280.webp 1280w, photos/trois-cols/jiri-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="L’Everest et ses voisins aux premières lueurs du jour" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/everest-sunrise-1280.webp" srcset="photos/trois-cols/everest-sunrise-640.webp 640w, photos/trois-cols/everest-sunrise-1280.webp 1280w, photos/trois-cols/everest-sunrise-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Les toits bleus et rouges de Namche Bazaar au lever du soleil" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/namche-1280.webp" srcset="photos/trois-cols/namche-640.webp 640w, photos/trois-cols/namche-1280.webp 1280w, photos/trois-cols/namche-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La pointe enneigée de l’Ama Dablam" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/ama-dablam-1280.webp" srcset="photos/trois-cols/ama-dablam-640.webp 640w, photos/trois-cols/ama-dablam-1280.webp 1280w, photos/trois-cols/ama-dablam-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Sommets et glaciers depuis la montée du Chukhung Ri" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/chukhung-ri-1280.webp" srcset="photos/trois-cols/chukhung-ri-640.webp 640w, photos/trois-cols/chukhung-ri-1280.webp 1280w, photos/trois-cols/chukhung-ri-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le lac à moitié gelé du Kongma La, entouré de montagnes" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/kongma-la-1280.webp" srcset="photos/trois-cols/kongma-la-640.webp 640w, photos/trois-cols/kongma-la-1280.webp 1280w, photos/trois-cols/kongma-la-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="L’Everest et le Nuptse depuis le Kala Patthar" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/everest-1280.webp" srcset="photos/trois-cols/everest-640.webp 640w, photos/trois-cols/everest-1280.webp 1280w, photos/trois-cols/everest-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le glacier du Cho La sous un ciel bleu" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/cho-la-1280.webp" srcset="photos/trois-cols/cho-la-640.webp 640w, photos/trois-cols/cho-la-1280.webp 1280w, photos/trois-cols/cho-la-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le village de Gokyo au bord de son lac turquoise" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/gokyo-1280.webp" srcset="photos/trois-cols/gokyo-640.webp 640w, photos/trois-cols/gokyo-1280.webp 1280w, photos/trois-cols/gokyo-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le lac de Gokyo qui s’éloigne sur le chemin du Renjo La" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/renjo-la-1280.webp" srcset="photos/trois-cols/renjo-la-640.webp 640w, photos/trois-cols/renjo-la-1280.webp 1280w, photos/trois-cols/renjo-la-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3342019543973942;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Coucher de soleil sur les montagnes près de Taksindu" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/taksindu-1280.webp" srcset="photos/trois-cols/taksindu-640.webp 640w, photos/trois-cols/taksindu-1280.webp 1280w, photos/trois-cols/taksindu-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.66650390625;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un long pont suspendu vers une maison dans les rizières" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/bridge-1280.webp" srcset="photos/trois-cols/bridge-640.webp 640w, photos/trois-cols/bridge-1280.webp 1280w, photos/trois-cols/bridge-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 213px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.5003663003663004;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une mer de nuages au coucher du soleil" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/clouds-1280.webp" srcset="photos/trois-cols/clouds-640.webp 640w, photos/trois-cols/clouds-1280.webp 1280w, photos/trois-cols/clouds-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 480px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3333333333333333;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des gentianes bleues dans l’herbe" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/gentian-1280.webp" srcset="photos/trois-cols/gentian-640.webp 640w, photos/trois-cols/gentian-1280.webp 1280w, photos/trois-cols/gentian-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 427px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Des drapeaux de prière au-dessus du lac du Kongma La" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/prayer-flags-1280.webp" srcset="photos/trois-cols/prayer-flags-640.webp 640w, photos/trois-cols/prayer-flags-1280.webp 1280w, photos/trois-cols/prayer-flags-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3272845106934543;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Le lac de Gokyo vu par la fenêtre de la chambre" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/gokyo-window-1280.webp" srcset="photos/trois-cols/gokyo-window-640.webp 640w, photos/trois-cols/gokyo-window-1280.webp 1280w, photos/trois-cols/gokyo-window-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="La piste de Lukla, qui plonge vers la vallée" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/trois-cols/lukla-1280.webp" srcset="photos/trois-cols/lukla-640.webp 640w, photos/trois-cols/lukla-1280.webp 1280w, photos/trois-cols/lukla-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/trois-cols" jsaction="click:;">Le trek des Trois Cols</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 1.3281452658884565;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un temple blanc et son reflet, au milieu de son bassin" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/katmandou/white-temple-1280.webp" srcset="photos/katmandou/white-temple-640.webp 640w, photos/katmandou/white-temple-1280.webp 1280w, photos/katmandou/white-temple-2048.webp 2048w" sizes="auto, (width &lt; 800px) 95vw, 425px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/katmandou" jsaction="click:;">Katmandou</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un poteau couvert de fils électriques, dans une rue où attendent des cyclo-pousses" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/katmandou/wires-1280.webp" srcset="photos/katmandou/wires-640.webp 640w, photos/katmandou/wires-1280.webp 1280w, photos/katmandou/wires-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/katmandou" jsaction="click:;">Katmandou</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.75341796875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un étal de masques, de statuettes et de bols chantants" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/katmandou/crafts-1280.webp" srcset="photos/katmandou/crafts-640.webp 640w, photos/katmandou/crafts-1280.webp 1280w, photos/katmandou/crafts-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/katmandou" jsaction="click:;">Katmandou</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une tête d’éléphant couronnée, sculptée sur une façade de brique" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/katmandou/elephant-1280.webp" srcset="photos/katmandou/elephant-640.webp 640w, photos/katmandou/elephant-1280.webp 1280w, photos/katmandou/elephant-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/katmandou" jsaction="click:;">Katmandou</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un chien roux couché au soleil, un collier de fleurs orange autour du cou" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/katmandou/dog-1280.webp" srcset="photos/katmandou/dog-640.webp 640w, photos/katmandou/dog-1280.webp 1280w, photos/katmandou/dog-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/katmandou" jsaction="click:;">Katmandou</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Un bouddha en relief, avec des fleurs orange à ses pieds" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/katmandou/buddha-1280.webp" srcset="photos/katmandou/buddha-640.webp 640w, photos/katmandou/buddha-1280.webp 1280w, photos/katmandou/buddha-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/katmandou" jsaction="click:;">Katmandou</a></li><li _ngcontent-ng-c1701168903="" style="--ratio: 0.7529296875;"><button _ngcontent-ng-c1701168903="" type="button" jsaction="click:;"><img _ngcontent-ng-c1701168903="" fill="" alt="Une femelle macaque et son petit, assis côte à côte sur un muret" loading="lazy" fetchpriority="auto" decoding="auto" ng-img="true" src="photos/katmandou/monkeys-1280.webp" srcset="photos/katmandou/monkeys-640.webp 640w, photos/katmandou/monkeys-1280.webp 1280w, photos/katmandou/monkeys-2048.webp 2048w" sizes="auto, (width &lt; 800px) 48vw, 241px" style="position: absolute; width: 100%; height: 100%; inset: 0;"></button><a _ngcontent-ng-c1701168903="" href="/1001marches/lieux/katmandou" jsaction="click:;">Katmandou</a></li><!----></ul></main><app-photo-viewer _ngcontent-ng-c1701168903="" _nghost-ng-c2521452408="" ngh="3" jsaction="touchstart:;touchend:;"><dialog _ngcontent-ng-c2521452408="" aria-label="Photo en grand"><div _ngcontent-ng-c2521452408="" class="bar"><p _ngcontent-ng-c2521452408="">1 sur 89</p><button _ngcontent-ng-c2521452408="" type="button" aria-label="Fermer" jsaction="click:;"><svg _ngcontent-ng-c2521452408="" aria-hidden="true"><use _ngcontent-ng-c2521452408="" href="icons.svg#close"></use></svg></button></div><div _ngcontent-ng-c2521452408="" aria-live="polite" class="stage"><!----></div><button _ngcontent-ng-c2521452408="" type="button" aria-label="Photo précédente" class="previous" jsaction="click:;"><svg _ngcontent-ng-c2521452408="" aria-hidden="true"><use _ngcontent-ng-c2521452408="" href="icons.svg#left"></use></svg></button><button _ngcontent-ng-c2521452408="" type="button" aria-label="Photo suivante" class="next" jsaction="click:;"><svg _ngcontent-ng-c2521452408="" aria-hidden="true"><use _ngcontent-ng-c2521452408="" href="icons.svg#right"></use></svg></button><!----></dialog></app-photo-viewer></app-photos-page><!----></app-root>
+    <script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["pointermove","change","touchstart","touchend","click"],[]);</script>
+  
+
+<script id="ng-state" type="application/json">{"__nghData__":[{"t":{"2":"t0"},"c":{"2":[{"i":"t0","r":1}]}},{"t":{"11":"t1","16":"t2"},"c":{"11":[{"i":"t1","r":1,"x":2}],"16":[{"i":"t2","r":1,"x":5}]}},{"t":{"19":"t3"},"c":{"19":[]}},{"t":{"10":"t22","11":"t23"},"c":{"10":[],"11":[{"i":"t23","r":2}]}},{"t":{"8":"t15","14":"t16","17":"t17","20":"t18","21":"t19","22":"t20","25":"t21"},"c":{"8":[{"i":"t15","r":1,"x":4}],"14":[{"i":"t16","r":1,"x":5}],"17":[{"i":"t17","r":1,"x":28}],"20":[{"i":"t18","r":1}],"21":[],"22":[],"25":[{"i":"t21","r":1,"x":89}]}},{"c":{"0":[{"i":"c1701168903","r":1}]}}]}</script></body></html>
